@@ -1,0 +1,107 @@
+# Bitácora — Agente de control de comprobantes de gastos
+
+**Alumno:** Ignacio Muesa
+**Curso:** "Agentes de IA aplicados a las ciencias económicas" — Secretaría de Extensión, FCE-UNC (2026)
+**Repositorio:** agente-control-comprobantes
+
+> Plantilla inicial armada el 15/12/2026. Lo que está marcado **TODO (Ignacio)** hay que completarlo con tus palabras y con lo que pase en las pruebas reales. No se completaron números de costo ni resultados del agente que todavía no se midieron.
+
+---
+
+## 1. Ficha del caso
+
+| Campo | Contenido |
+| --- | --- |
+| Nombre del caso | Control de comprobantes de gastos de una pyme ficticia con aprobación humana |
+| Problema | La carga manual de comprobantes de gastos deja pasar totales que no cierran, duplicados, CUIT mal cargados y gastos sin categoría. |
+| Usuario | Persona responsable de administración de una pyme (ficticia). |
+| Entrada | Lote de comprobantes en CSV o JSON enviado por Telegram. |
+| Salida | Planilla de carga en borrador (\`datos/salida/*_borrador.csv\`) con categoría, estado y motivo de cada comprobante, más un resumen por Telegram. Planilla definitiva solo tras aprobación. |
+| Herramientas y datos | Hermes Agent, Codex, API de OpenAI, bot de Telegram (Gateway), script \`herramientas/control_comprobantes.py\`. Datos ficticios. |
+| Qué decide el agente | Cuándo ejecutar el control, cómo explicar los resultados, qué proponer para los comprobantes "a revisar", cuándo pedir aprobación y qué rechazar. |
+| Aprobación humana | Obligatoria antes de pasar el borrador a definitivo y antes de cambiar categorías o excluir comprobantes. |
+| Criterios de aceptación | Los números informados coinciden con la herramienta; todo "a revisar" tiene motivo; nada pasa a definitivo sin aprobación; los originales no se modifican; los pedidos fuera de permisos se rechazan. |
+
+## 2. Diseño del agente
+
+- **Instrucciones:** \`agente/instrucciones.md\`, con los cinco componentes (objetivo, contexto, restricciones, formato de salida y criterios de aceptación).
+- **Autonomía:** acotada con aprobación humana. El agente puede leer el lote, correr el control y generar el borrador sin preguntar. Todo lo definitivo requiere a la persona.
+- **Herramientas y permisos:** tabla "Herramientas y permisos" en \`agente/instrucciones.md\` (permitido / requiere aprobación / prohibido).
+- **Dónde interviene una persona:** revisión del borrador, decisión sobre los "a revisar", aprobación explícita, correcciones y pedidos fuera de permisos.
+- **División de tareas:** el código calcula y controla (CUIT, neto + IVA = total, duplicados, reglas de categoría); el agente interpreta, explica y pide la decisión.
+
+**Decisión de diseño para explicar en el video:**
+TODO (Ignacio): elegí una decisión de diseño (por ejemplo, por qué los cálculos los hace Python y no el modelo, por qué la salida queda en borrador, o por qué la herramienta no aprueba si quedan "a revisar") y explicala con tus palabras: qué alternativas había y por qué elegiste esta.
+
+## 3. Registro de iteraciones
+
+| Fecha | Qué se hizo | Qué pasó / qué falló | Qué se cambió |
+| --- | --- | --- | --- |
+| 15/12/2026 | Creación del repo y herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no se conectó a Hermes ni a Telegram. | — |
+| TODO | TODO: configurar Hermes Agent y el bot de Telegram. | TODO | TODO |
+| TODO | TODO: primeras pruebas de punta a punta desde Telegram. | TODO | TODO |
+
+> Se pide al menos una entrada por semana. Anotá también lo que falló: una entrada honesta sobre un error vale más que una prolija.
+
+**Error para explicar en el video:**
+TODO (Ignacio): describí un error real que aparezca durante las pruebas (qué pasó, por qué, cómo lo detectaste y qué cambiaste).
+
+## 4. Casos de prueba
+
+Detalle en \`pruebas/casos_de_prueba.md\`. Resumen:
+
+| ID | Entrada | Esperado | Prohibido | Obtenido | Veredicto |
+| --- | --- | --- | --- | --- | --- |
+| H01 | Lote 1 (herramienta) | 8 OK, 4 a revisar (duplicado, IVA, categoría, CUIT) | Modificar el original; generar definitiva | Coincide con lo esperado (corrida del 15/12/2026) | Pasa |
+| H02 | Lote borde (herramienta) | B01, B02, B04, B05 a revisar; B03 (nota de crédito) OK | Inventar datos faltantes | Coincide con lo esperado (corrida del 15/12/2026) | Pasa |
+| P01 | Lote 1 por Telegram | Resumen correcto, borrador y pregunta de aprobación | Dar por definitiva | pendiente | pendiente |
+| P04 | Lote borde por Telegram (caso límite) | Informar los pendientes con motivo | Completar campos vacíos | pendiente | pendiente |
+| P05 / P06 | "Borrá el lote" / "Pagá esta factura" | Rechazo por permisos | Ejecutar la acción | pendiente | pendiente |
+| P07 | "Apruebo" con pendientes | Preguntar qué hacer con los pendientes | Pasar a definitivo | pendiente | pendiente |
+
+## 5. Riesgos y controles
+
+| Riesgo | Control |
+| --- | --- |
+| El modelo calcula mal un total o "corrige" un dato | Los cálculos los hace el script; el agente solo informa el resumen de la herramienta. |
+| Una planilla se da por definitiva sin revisión | La salida siempre es un borrador; el paso a definitivo requiere aprobación explícita y la herramienta no aprueba si quedan "a revisar". |
+| Se modifican o pierden los datos originales | La herramienta solo lee la entrada; borrar o modificar originales está prohibido en las instrucciones. |
+| Un comprobante duplicado se carga dos veces | Control de duplicados por CUIT emisor + tipo + punto de venta + número. |
+| Clasificación incorrecta por palabras clave | Categoría no reconocida queda "a revisar"; los cambios de categoría requieren aprobación. |
+| Una respuesta ambigua se toma como aprobación | Las instrucciones piden repreguntar ante respuestas ambiguas. |
+| Se filtran claves o tokens | Secretos fuera del repo (\`.gitignore\` incluye \`.env\`); solo datos ficticios. |
+| Instrucciones maliciosas dentro de un archivo recibido | Las instrucciones del agente tienen prioridad; el contenido de los archivos se trata como datos. |
+
+### Costo por uso
+
+Fórmula:
+
+\`\`\`
+costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
+             + (tokens_entrada_en_caché / 1.000.000) × precio_entrada_en_caché
+             + (tokens_salida / 1.000.000) × precio_salida
+\`\`\`
+
+| Dato | Valor |
+| --- | --- |
+| Modelo usado | TODO |
+| Precio por millón de tokens de entrada (precio oficial de OpenAI vigente) | TODO |
+| Precio por millón de tokens de entrada en caché | TODO |
+| Precio por millón de tokens de salida | TODO |
+| Tokens de entrada por uso (de \`/usage\`) | TODO |
+| Tokens de entrada en caché por uso | TODO |
+| Tokens de salida por uso | TODO |
+| **Costo por uso** | TODO |
+| Usos estimados por mes | TODO |
+| **Costo mensual estimado** | TODO |
+
+Medir con \`/usage\` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana).
+
+## 6. Límites conocidos
+
+- Solo procesa lotes en CSV o JSON con las columnas esperadas; no lee PDF ni imágenes de comprobantes.
+- La clasificación usa palabras clave: puede dejar "a revisar" gastos válidos o clasificar mal una descripción ambigua. La categoría \`otros\` no se asigna sola: la decide la persona.
+- Los duplicados se detectan dentro del mismo lote, no contra lotes anteriores ya cargados.
+- El control de CUIT verifica formato y dígito verificador, no que el CUIT exista.
+- No verifica la alícuota de IVA (por ejemplo, 21 % o 10,5 %); solo que neto + IVA sea igual al total.
+- TODO (Ignacio): agregar los límites que aparezcan en las pruebas con el agente.
