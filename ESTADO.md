@@ -13,9 +13,9 @@ Este archivo lo actualizan los agentes (y Ignacio) después de cada tarea. Las r
 | T01 | Bajar el PDF oficial del TP y las guías de Moodle; comparar con la consigna | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T02 | Revisar el plan y la bitácora contra el PDF oficial | Agente con aprobación de Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T01 |
 | T03 | Pagar las cuotas 2 y 3 del curso | Ignacio | Esta semana (antes del cierre contable) | pendiente | pendiente | pendiente | |
-| T04 | Crear el lote corregido para P09 | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
+| T04 | Crear el lote corregido para P09 | Agente | Mié 16/12 | hecha | tarea/T04-lote-p09 | https://github.com/NachoMuesa/agente-control-comprobantes/pull/1 | Creado `datos/ficticios/comprobantes_lote1_corregido.csv` (C09: número 00000111→00000112; C10: total 26200.00→24200.00; C11: descripción→"Compra de insumos de librería para reunión"; C12: CUIT 30-99000014-7→30-99000014-6). Corrida con `--salida $TEMP\p09`: 12 ok, 0 a revisar. 19 pruebas unitarias OK. |
+| T06 | Preparar la plantilla de medición de costo | Agente | Mié 16/12 | hecha | `tarea/T06-plantilla-medicion-costo` | https://github.com/NachoMuesa/agente-control-comprobantes/pull/2 | `pruebas/medicion_costo.md` creada con valores en `pendiente` y fórmula de `bitacora/bitacora.md` §5 |
 | T05 | Preparar la plantilla de configuración de Hermes (sin claves reales) | Agente | Mié 16/12 | hecha | `tarea/T05-plantilla-hermes` | [#3](https://github.com/NachoMuesa/agente-control-comprobantes/pull/3) | `agente/config_hermes_plantilla.md` creado; `git grep` sin secretos en `agente/`; 19 pruebas unitarias OK |
-| T06 | Preparar la plantilla de medición de costo | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T07 | Crear el bot de Telegram con BotFather | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T08 | Cargar la clave de OpenAI y configurar Hermes + Gateway | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T05, T07 |
 | T09 | Primera corrida de punta a punta desde Telegram | Ignacio | Jue 17/12 | pendiente | pendiente | pendiente | Depende de T08 |
@@ -39,4 +39,6 @@ Una línea por tarea terminada: fecha, ID, qué cambió (archivos), resultado de
 | --- | --- | --- | --- |
 | 16/12/2026 | — | Se crearon `AGENTS.md` y `ESTADO.md` | — |
 | 16/12/2026 | — | Se agregó el trabajo en GitHub en `AGENTS.md` (§8 y STOP S8) y las columnas Rama y PR en `ESTADO.md` | — |
+| 16/12/2026 | T04 | Se creó `datos/ficticios/comprobantes_lote1_corregido.csv` y se actualizó `ESTADO.md` | 12/12 ok, 0 a revisar; 19 pruebas unitarias OK |
+| 16/12/2026 | T06 | Se creó `pruebas/medicion_costo.md` y se actualizó `ESTADO.md` | 19 pruebas unitarias pasaron (`unittest`) |
 | 16/12/2026 | T05 | Se creó `agente/config_hermes_plantilla.md` con marcadores entre `< >` y sin secretos | `git grep` sin secretos en `agente/`; 19 pruebas unitarias OK |
