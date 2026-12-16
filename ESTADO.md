@@ -14,7 +14,7 @@ Este archivo lo actualizan los agentes (y Ignacio) después de cada tarea. Las r
 | T02 | Revisar el plan y la bitácora contra el PDF oficial | Agente con aprobación de Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T01 |
 | T03 | Pagar las cuotas 2 y 3 del curso | Ignacio | Esta semana (antes del cierre contable) | pendiente | pendiente | pendiente | |
 | T04 | Crear el lote corregido para P09 | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
-| T05 | Preparar la plantilla de configuración de Hermes (sin claves reales) | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
+| T05 | Preparar la plantilla de configuración de Hermes (sin claves reales) | Agente | Mié 16/12 | hecha | `tarea/T05-plantilla-hermes` | pendiente | `agente/config_hermes_plantilla.md` creado; `git grep` sin secretos en `agente/`; 19 pruebas unitarias OK |
 | T06 | Preparar la plantilla de medición de costo | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T07 | Crear el bot de Telegram con BotFather | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T08 | Cargar la clave de OpenAI y configurar Hermes + Gateway | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T05, T07 |
@@ -39,3 +39,4 @@ Una línea por tarea terminada: fecha, ID, qué cambió (archivos), resultado de
 | --- | --- | --- | --- |
 | 16/12/2026 | — | Se crearon `AGENTS.md` y `ESTADO.md` | — |
 | 16/12/2026 | — | Se agregó el trabajo en GitHub en `AGENTS.md` (§8 y STOP S8) y las columnas Rama y PR en `ESTADO.md` | — |
+| 16/12/2026 | T05 | Se creó `agente/config_hermes_plantilla.md` con marcadores entre `< >` y sin secretos | `git grep` sin secretos en `agente/`; 19 pruebas unitarias OK |
