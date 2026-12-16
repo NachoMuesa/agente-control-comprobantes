@@ -13,7 +13,7 @@ Este archivo lo actualizan los agentes (y Ignacio) después de cada tarea. Las r
 | T01 | Bajar el PDF oficial del TP y las guías de Moodle; comparar con la consigna | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T02 | Revisar el plan y la bitácora contra el PDF oficial | Agente con aprobación de Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T01 |
 | T03 | Pagar las cuotas 2 y 3 del curso | Ignacio | Esta semana (antes del cierre contable) | pendiente | pendiente | pendiente | |
-| T04 | Crear el lote corregido para P09 | Agente | Mié 16/12 | hecha | tarea/T04-lote-p09 | pendiente | Creado `datos/ficticios/comprobantes_lote1_corregido.csv` (C09: número 00000111→00000112; C10: total 26200.00→24200.00; C11: descripción→"Compra de insumos de librería para reunión"; C12: CUIT 30-99000014-7→30-99000014-6). Corrida con `--salida $TEMP\p09`: 12 ok, 0 a revisar. 19 pruebas unitarias OK. |
+| T04 | Crear el lote corregido para P09 | Agente | Mié 16/12 | hecha | tarea/T04-lote-p09 | https://github.com/NachoMuesa/agente-control-comprobantes/pull/1 | Creado `datos/ficticios/comprobantes_lote1_corregido.csv` (C09: número 00000111→00000112; C10: total 26200.00→24200.00; C11: descripción→"Compra de insumos de librería para reunión"; C12: CUIT 30-99000014-7→30-99000014-6). Corrida con `--salida $TEMP\p09`: 12 ok, 0 a revisar. 19 pruebas unitarias OK. |
 | T05 | Preparar la plantilla de configuración de Hermes (sin claves reales) | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T06 | Preparar la plantilla de medición de costo | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T07 | Crear el bot de Telegram con BotFather | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | |
