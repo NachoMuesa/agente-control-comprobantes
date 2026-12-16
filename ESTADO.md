@@ -14,7 +14,7 @@ Este archivo lo actualizan los agentes (y Ignacio) después de cada tarea. Las r
 | T02 | Revisar el plan y la bitácora contra el PDF oficial | Agente con aprobación de Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T01 |
 | T03 | Pagar las cuotas 2 y 3 del curso | Ignacio | Esta semana (antes del cierre contable) | pendiente | pendiente | pendiente | |
 | T04 | Crear el lote corregido para P09 | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
-| T05 | Preparar la plantilla de configuración de Hermes (sin claves reales) | Agente | Mié 16/12 | hecha | `tarea/T05-plantilla-hermes` | pendiente | `agente/config_hermes_plantilla.md` creado; `git grep` sin secretos en `agente/`; 19 pruebas unitarias OK |
+| T05 | Preparar la plantilla de configuración de Hermes (sin claves reales) | Agente | Mié 16/12 | hecha | `tarea/T05-plantilla-hermes` | [#3](https://github.com/NachoMuesa/agente-control-comprobantes/pull/3) | `agente/config_hermes_plantilla.md` creado; `git grep` sin secretos en `agente/`; 19 pruebas unitarias OK |
 | T06 | Preparar la plantilla de medición de costo | Agente | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T07 | Crear el bot de Telegram con BotFather | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | |
 | T08 | Cargar la clave de OpenAI y configurar Hermes + Gateway | Ignacio | Mié 16/12 | pendiente | pendiente | pendiente | Depende de T05, T07 |
