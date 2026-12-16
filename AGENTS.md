@@ -5,10 +5,11 @@ Versión ejecutable del plan del trabajo final. El plan completo, con cronograma
 ## 1. Contexto
 
 - **Trabajo final** del curso "Agentes de IA aplicados a las ciencias económicas" (Secretaría de Extensión, FCE-UNC). **Alumno:** Ignacio Muesa.
-- **Caso:** agente que controla los comprobantes de gastos de una pyme ficticia, con aprobación humana. Stack: Hermes Agent, Codex, API de OpenAI y bot de Telegram (Gateway de Hermes).
+- **Caso:** agente que controla los comprobantes de gastos de una pyme ficticia, con aprobación humana. Stack: Hermes Agent, Codex, modelo de OpenAI conectado con la cuenta gratuita de ChatGPT de Ignacio (sin clave de API) y bot de Telegram (Gateway de Hermes).
 - **Entrega:** bitácora (6 partes) + video (máximo 5 minutos), el domingo **20/12/2026 a las 23:59 (hora de Argentina)**, en Moodle: https://extension.eco.aulavirtual.unc.edu.ar/mod/assign/view.php?id=17222
-- **Fuente de requisitos:** la consigna se reconstruyó a partir de correos y del foro. **El PDF oficial del TP está solo en Moodle y todavía no se consiguió.** Si Ignacio lo consigue (T01), ese PDF manda.
-- **Desconocidos, a verificar contra el PDF oficial o el buzón de Moodle:** si la entrega es individual o grupal, y cómo se carga (bitácora como archivo y video como enlace, u otro formato).
+- **Fuente de requisitos:** el PDF oficial del TP ("Trabajo Práctico Integrador", conseguido el 16/12/2026 en T01). Ignacio lo guarda fuera del repo, porque el repo es público. Ante cualquier diferencia, ese PDF manda.
+- **Confirmado por el PDF:** el trabajo es individual; el video se entrega como enlace (YouTube no listado o Drive con acceso para el equipo docente); los enlaces de la bitácora y del video se tienen que abrir con la cuenta del equipo docente; el bot lo usan solo Ignacio y el equipo docente.
+- **Desconocido, a verificar en el buzón de Moodle:** cómo se carga la bitácora (archivo o enlace).
 
 ## 2. Mapa del repo
 
@@ -65,7 +66,7 @@ El agente **se detiene y le pregunta a Ignacio** antes de:
 
 | # | STOP | Tareas relacionadas |
 | --- | --- | --- |
-| S1 | Usar, pedir, crear o cargar la **clave de la API de OpenAI**, y cualquier acción que implique **gasto** (créditos, suscripciones) | T08, T13 |
+| S1 | Iniciar sesión con la **cuenta de ChatGPT** de Ignacio, usar, pedir, crear o cargar una **clave de la API de OpenAI**, y cualquier acción que implique **gasto** (créditos, suscripciones como ChatGPT Plus) | T08, T13 |
 | S2 | **Crear el bot de Telegram en BotFather** o manejar su token | T07 |
 | S3 | **Correr el agente en vivo** (Hermes + Telegram), o arrancar o reiniciar el Gateway | T09, T10, T16 |
 | S4 | Escribir o dar por final cualquier texto que va **con sus palabras**: decisión de diseño, error real, iteraciones, límites | T14, T15 |
@@ -122,7 +123,7 @@ Formato de cada tarea: objetivo · quién · depende de · lee · produce · cri
 - **Quién:** agente
 - **Depende de:** — (si T01 ya trajo la guía del bot, usala)
 - **Lee:** `README.md` (sección "Cómo conectarlo a Hermes Agent y Telegram"), `plan_proyecto.md` §5, `agente/instrucciones.md`, `agente/skills/control-comprobantes.md`
-- **Produce:** `agente/config_hermes_plantilla.md` con: perfil dedicado (por ejemplo `curso-tp`), modelo (`<MODELO_OPENAI_A_ELEGIR>`), clave (`<OPENAI_API_KEY>`, con la aclaración de que va en el archivo de secretos de Hermes o en una variable de entorno, nunca en el repo), token del bot (`<TELEGRAM_BOT_TOKEN>`), dónde cargar las instrucciones y la skill, carpeta de trabajo = raíz del repo. Marcá como "confirmar con la guía del curso" los nombres de comandos o archivos de Hermes que no estén verificados.
+- **Produce:** `agente/config_hermes_plantilla.md` con: perfil dedicado (por ejemplo `curso-tp`), proveedor `openai-codex` con inicio de sesión de la cuenta de ChatGPT (sin clave de API; ajuste de T02), modelo (`<MODELO_OPENAI_A_ELEGIR>`), token del bot (`<TELEGRAM_BOT_TOKEN>`, en el archivo de secretos de Hermes o en una variable de entorno, nunca en el repo), usuarios autorizados de Telegram (`<ID_TELEGRAM_IGNACIO>`, `<ID_TELEGRAM_DOCENTES>`), dónde cargar las instrucciones y la skill, carpeta de trabajo = raíz del repo. Marcá como "confirmar con la guía del curso" los nombres de comandos o archivos de Hermes que no estén verificados.
 - **Criterio de terminado:** el archivo existe, todos los valores sensibles son marcadores entre `< >`, y una búsqueda como `grep -rE "sk-[A-Za-z0-9]|[0-9]{8,10}:[A-Za-z0-9_-]{30,}" agente/` no encuentra nada.
 - **Fecha objetivo:** miércoles 16/12
 
@@ -144,9 +145,9 @@ Formato de cada tarea: objetivo · quién · depende de · lee · produce · cri
 - **Criterio de terminado:** el bot existe en Telegram.
 - **Fecha objetivo:** miércoles 16/12
 
-### T08 — Cargar la clave de OpenAI y configurar Hermes + Gateway
+### T08 — Conectar la cuenta de ChatGPT y configurar Hermes + Gateway
 - **Objetivo:** Hermes funcionando con el perfil del TP, las instrucciones, la skill, la herramienta y el bot conectado.
-- **Quién:** Ignacio. **STOP S1 y S3.** El agente puede guiarlo paso a paso con T05, pero no carga claves ni arranca el Gateway.
+- **Quién:** Ignacio. **STOP S1 y S3.** El agente puede guiarlo paso a paso con T05, pero no inicia sesión, no carga claves ni arranca el Gateway.
 - **Depende de:** T05, T07
 - **Lee:** `agente/config_hermes_plantilla.md`
 - **Produce:** configuración en la máquina de Ignacio (fuera del repo).
@@ -190,8 +191,8 @@ Formato de cada tarea: objetivo · quién · depende de · lee · produce · cri
 - **Fecha objetivo:** viernes 18/12
 
 ### T13 — Medir tokens y calcular el costo por uso
-- **Objetivo:** obtener el costo por uso real.
-- **Quién:** Ignacio mide con `/usage` (**STOP S1, S3**); el agente calcula con esos números y los precios oficiales que Ignacio confirme.
+- **Objetivo:** estimar el costo por uso. Con la cuenta gratuita de ChatGPT no hay cobro por token: se estima con los tokens de `/usage` y los precios publicados de la API de OpenAI como referencia, declarando el supuesto.
+- **Quién:** Ignacio mide con `/usage` (**STOP S1, S3**); el agente calcula con esos números y los precios publicados de la API que Ignacio confirme.
 - **Depende de:** T06, T09
 - **Lee:** `pruebas/medicion_costo.md`, `bitacora/bitacora.md` §5
 - **Produce:** `pruebas/medicion_costo.md` completado y la tabla de costo de la bitácora actualizada.

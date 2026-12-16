@@ -2,7 +2,7 @@
 
 > **Importante:** esta es una plantilla **sin valores reales**. Todos los datos sensibles o dependientes del entorno están escritos como marcadores entre `< >`.
 >
-> **Aclaración sobre comandos y rutas de Hermes:** la guía oficial del curso (disponible en Moodle, tarea T01) todavía no se descargó al momento de armar esta plantilla. Todo comando, nombre de archivo interno o clave de configuración de Hermes marcado como ***(confirmar con la guía del curso)*** debe verificarse contra esa guía antes de ejecutarlo.
+> **Aclaración sobre comandos y rutas de Hermes:** el PDF oficial del TP (T01) confirma que el modelo se conecta con la cuenta de ChatGPT y que la instalación se ve en clase, pero no trae comandos de Hermes. Todo comando, nombre de archivo interno o clave de configuración de Hermes marcado como ***(confirmar con la guía del curso)*** debe verificarse contra esa guía antes de ejecutarlo.
 
 ---
 
@@ -11,8 +11,10 @@
 | Parámetro | Valor / Marcador | Notas |
 | --- | --- | --- |
 | Perfil de Hermes | `curso-tp` | Perfil dedicado al TP *(nombre de comando/carpeta de perfiles: confirmar con la guía del curso)* |
-| Proveedor / Modelo | `<MODELO_OPENAI_A_ELEGIR>` | Modelo de la API de OpenAI a usar en el perfil (anotar el elegido en `pruebas/medicion_costo.md`) |
-| Clave de API de OpenAI | `<OPENAI_API_KEY>` | Va en el archivo de secretos de Hermes *(confirmar con la guía del curso)* o en una variable de entorno. **Nunca** en el repo |
+| Proveedor | `openai-codex` (cuenta de ChatGPT) | Según la consigna oficial, el modelo de OpenAI se conecta con la cuenta de ChatGPT; no hace falta clave de API. Se usa la cuenta gratuita *(nombre del proveedor y comando de inicio de sesión: confirmar con la guía del curso)* |
+| Modelo | `<MODELO_OPENAI_A_ELEGIR>` | Modelo disponible con la cuenta de ChatGPT (anotar el elegido en `pruebas/medicion_costo.md`) |
+| Sesión de ChatGPT | *(inicio de sesión interactivo)* | Las credenciales que guarda Hermes quedan fuera del repo. **Nunca** se copian al repo ni se muestran en pantalla |
+| Usuarios autorizados de Telegram | `<ID_TELEGRAM_IGNACIO>`, `<ID_TELEGRAM_DOCENTES>` | La consigna pide que el bot lo usen solo el alumno y el equipo docente *(clave de configuración de la lista de usuarios permitidos: confirmar con la guía del curso)* |
 | Token del bot de Telegram | `<TELEGRAM_BOT_TOKEN>` | Generado con `@BotFather`. Va en el archivo de secretos de Hermes *(confirmar con la guía del curso)* o en una variable de entorno. **Nunca** en el repo |
 | Instrucciones del agente | `agente/instrucciones.md` | Cargar en el perfil *(método exacto: confirmar con la guía del curso)* |
 | Skill del procedimiento | `agente/skills/control-comprobantes.md` | Registrar como skill *(encabezado/metadatos y carpeta destino en Hermes: confirmar con la guía del curso)* |
@@ -24,9 +26,10 @@
 ## 2. Requisitos previos
 
 1. **Bot de Telegram dedicado (T07):** creado con `@BotFather` (`/newbot`), con el token guardado fuera del repo como `<TELEGRAM_BOT_TOKEN>`.
-2. **Clave de OpenAI (T08):** `<OPENAI_API_KEY>` activa y con crédito disponible.
-3. **Python 3.9 o superior** disponible en la máquina donde corre Hermes (verificar con `python3 --version` o `python --version`).
-4. **Repositorio clonado en local** en `<RUTA_RAIZ_DEL_REPO>`, con las pruebas unitarias pasando:
+2. **Cuenta de ChatGPT (T08):** cuenta gratuita activa. El uso depende de los límites del plan: conviene no repetir corridas de más. Plan B si el inicio de sesión falla o se agota el uso: un mes de ChatGPT Plus o saldo en la API de OpenAI (decisión de Ignacio, STOP S1).
+3. **ID numérico de Telegram** de Ignacio (se obtiene, por ejemplo, con `@userinfobot`) para la lista de usuarios autorizados.
+4. **Python 3.9 o superior** disponible en la máquina donde corre Hermes (verificar con `python3 --version` o `python --version`).
+5. **Repositorio clonado en local** en `<RUTA_RAIZ_DEL_REPO>`, con las pruebas unitarias pasando:
    ```bash
    python3 -m unittest discover -s herramientas -v
    ```
@@ -37,10 +40,11 @@
 
 ### 3.1 Perfil dedicado
 1. Crear o seleccionar un perfil dedicado al TP llamado `curso-tp` *(comando o ubicación del perfil en Hermes: confirmar con la guía del curso)*.
-2. Configurar `<MODELO_OPENAI_A_ELEGIR>` como modelo del perfil *(clave de configuración o comando: confirmar con la guía del curso)*.
+2. Iniciar sesión con la cuenta de ChatGPT usando el proveedor `openai-codex` *(comando exacto, por ejemplo `hermes auth add openai-codex`: confirmar con la guía del curso)*.
+3. Configurar `<MODELO_OPENAI_A_ELEGIR>` como modelo del perfil *(clave de configuración o comando: confirmar con la guía del curso)*.
 
 ### 3.2 Secretos y variables (fuera del repo)
-1. Cargar `<OPENAI_API_KEY>` en el archivo de secretos de Hermes *(nombre y ubicación del archivo de secretos: confirmar con la guía del curso)* o como variable de entorno del sistema.
+1. Las credenciales de la sesión de ChatGPT las guarda Hermes en su propia carpeta, fuera del repo *(ubicación: confirmar con la guía del curso)*. No copiarlas a ningún archivo del proyecto.
 2. Cargar `<TELEGRAM_BOT_TOKEN>` en el archivo de secretos o configuración del Gateway de Hermes *(confirmar con la guía del curso)* o como variable de entorno.
 3. **Regla de seguridad:** no guardar claves ni tokens en ningún archivo del repositorio, ni en `.env` dentro del repo, ni mostrarlos en pantalla durante las pruebas o la grabación del video. El `.gitignore` ya excluye `.env`, `*.key`, `*token*`, `*secret*` y `auth.json`.
 
@@ -58,7 +62,8 @@
 
 ### 3.5 Gateway de Telegram y opciones útiles
 1. Vincular el bot (`<TELEGRAM_BOT_TOKEN>`) con el **Gateway de Hermes** y arrancarlo *(comandos de configuración y arranque del Gateway: confirmar con la guía del curso)*.
-2. *(Opcional)* Activar la vista de progreso de herramientas para ver en Telegram qué script ejecuta el agente (en `plan_proyecto.md` figura como referencia `hermes config set display.tool_progress_command true` o el comando de chat `/verbose` — **confirmar con la guía del curso**).
+2. Restringir el bot a los usuarios autorizados (`<ID_TELEGRAM_IGNACIO>` y los del equipo docente): la consigna pide que el bot lo usen solo el alumno y el equipo docente *(clave de configuración: confirmar con la guía del curso)*.
+3. *(Opcional)* Activar la vista de progreso de herramientas para ver en Telegram qué script ejecuta el agente (en `plan_proyecto.md` figura como referencia `hermes config set display.tool_progress_command true` o el comando de chat `/verbose` — **confirmar con la guía del curso**).
 
 ---
 
@@ -70,9 +75,10 @@
 # Plantilla de referencia — NO copiar claves reales al repositorio
 PERFIL=curso-tp
 CARPETA_TRABAJO=<RUTA_RAIZ_DEL_REPO>
+PROVEEDOR=openai-codex   # sesión de ChatGPT, sin clave de API
 MODELO_OPENAI=<MODELO_OPENAI_A_ELEGIR>
-OPENAI_API_KEY=<OPENAI_API_KEY>
 TELEGRAM_BOT_TOKEN=<TELEGRAM_BOT_TOKEN>
+USUARIOS_TELEGRAM_PERMITIDOS=<ID_TELEGRAM_IGNACIO>,<ID_TELEGRAM_DOCENTES>
 INSTRUCCIONES=agente/instrucciones.md
 SKILL=agente/skills/control-comprobantes.md
 ```

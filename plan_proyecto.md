@@ -2,12 +2,12 @@
 
 **Alumno:** Ignacio Muesa
 **Caso:** agente de control de comprobantes de gastos de una pyme ficticia, con aprobación humana
-**Stack:** Hermes Agent + Codex + API de OpenAI + bot de Telegram (Gateway de Hermes)
+**Stack:** Hermes Agent + Codex + modelo de OpenAI conectado con la cuenta gratuita de ChatGPT (sin clave de API) + bot de Telegram (Gateway de Hermes)
 **Repositorio:** https://github.com/NachoMuesa/agente-control-comprobantes (público)
 **Entrega:** domingo **20/12/2026, 23:59 (hora de Argentina)**, en el buzón de Moodle "ENTREGA FINAL DEL TP — BITÁCORA Y VIDEO": https://extension.eco.aulavirtual.unc.edu.ar/mod/assign/view.php?id=17222
 **Plan armado:** martes 15/12/2026, a la noche
 
-> ⚠️ **Pendiente de verificar:** este plan se basa en la consigna **reconstruida** a partir de los correos y el foro (`consigna.md`). **El PDF oficial del TP está solo dentro de Moodle y todavía no se consiguió.** El primer paso es bajarlo y comparar los requisitos de abajo con el PDF. Si hay diferencias, manda el PDF.
+> ✅ **Verificado contra el PDF oficial del TP** (conseguido el 16/12/2026, T01). Los ajustes de T02: el modelo se conecta con la cuenta de ChatGPT (no con clave de API), el bot se restringe a Ignacio y al equipo docente, el video suma el bloque "Cómo está armado" y la bitácora suma los puntos que pide el PDF en las partes 1, 2, 3, 5 y 6. Ante cualquier diferencia, manda el PDF.
 
 ---
 
@@ -41,7 +41,7 @@
 | Bitácora | 🟡 Borrador con las 6 partes. Faltan los **TODO (Ignacio)**: decisión de diseño, error real, iteraciones de configuración y pruebas, costo, límites nuevos | `bitacora/bitacora.md` |
 | Guion del video | 🟡 Esquema por tramos listo (no es para leer) | `video/guion_video.md` |
 | Enlace del video | ❌ Pendiente | `video/enlace.txt` |
-| Bot de Telegram + Hermes + clave de OpenAI | ❌ Pendiente. El README deja los pasos "a completar según la guía del curso" | `README.md` |
+| Bot de Telegram + Hermes + cuenta de ChatGPT | ❌ Pendiente. El README deja los pasos "a completar según la guía del curso" | `README.md` |
 | PDF oficial del TP | ❌ Pendiente (solo en Moodle) | `consigna.md` §9 |
 
 ---
@@ -52,12 +52,12 @@
 
 | # | Parte | Contenido pedido | Estado actual | Qué falta |
 | --- | --- | --- | --- | --- |
-| 1 | Ficha del caso | Nombre, problema, usuario, entrada, salida, herramientas y datos, qué decide el agente, aprobación humana, criterios de aceptación | ✅ Completa | Revisar contra el PDF oficial |
+| 1 | Ficha del caso | La propuesta aprobada y los ajustes pedidos por el equipo docente | 🟡 Propuesta completa | Anotar la decisión del equipo docente y los ajustes pedidos |
 | 2 | Diseño del agente | Instrucciones, autonomía, herramientas y permisos, dónde interviene una persona | 🟡 Partes descriptas; la **decisión de diseño** es TODO (Ignacio) | Elegir y escribir con tus palabras una decisión de diseño |
-| 3 | Registro de iteraciones | Al menos una entrada por semana, incluidos los errores | 🟡 Una sola entrada (15/12) | Sumar una entrada por cada sesión de trabajo (configuración, pruebas, correcciones, video) |
+| 3 | Registro de iteraciones | Al menos una entrada por semana desde la aprobación; cada una con fecha, qué le pediste a Codex, qué cambiaste, qué pasó y qué aprendiste | 🟡 Una sola entrada (15/12) | Sumar una entrada por cada sesión de trabajo (configuración, pruebas, correcciones, video) |
 | 4 | Casos de prueba | Al menos 5, en tabla ID / entrada / esperado / prohibido / obtenido / veredicto, con al menos un caso límite | 🟡 12 redactados; 3 ejecutados (H01–H03); P01–P09 pendientes | Correr P01–P09 con el agente real y completar "obtenido" y "veredicto" |
-| 5 | Riesgos y controles + costo por uso | Riesgos con su control; costo por uso medido con `/usage` y precios oficiales de OpenAI | 🟡 Tabla de riesgos lista; **costo: todo TODO** | Medir tokens y calcular el costo |
-| 6 | Límites conocidos | Qué no hace o hace mal el agente | 🟡 5 límites técnicos listados | Agregar los límites que aparezcan en las pruebas, con tus palabras |
+| 5 | Riesgos y controles + costo por uso | Alucinaciones, privacidad, permisos, sesgos y supervisión humana; costo estimado por uso (tokens de `/usage` × precios publicados de la API, como referencia) y límites operativos | 🟡 Tabla de riesgos lista; **costo: todo TODO** | Medir tokens y calcular el costo |
+| 6 | Límites conocidos | Qué no hace bien el agente y qué harías para pasarlo a un uso real | 🟡 5 límites técnicos listados | Agregar los límites que aparezcan en las pruebas, con tus palabras |
 
 ### B. Video (máximo 5 minutos)
 
@@ -75,7 +75,9 @@
 
 - Solo datos ficticios o públicos: ✅ los datos del repo son ficticios.
 - Sin claves, tokens ni datos personales en la bitácora ni en el video: a cuidar al configurar y al grabar.
-- [DESCONOCIDO] Si la entrega es individual o grupal, y si en el buzón se sube la bitácora como archivo y el video como enlace. **Verificar en el buzón de Moodle.**
+- El trabajo es **individual** (confirmado por el PDF). El video se entrega como enlace. [DESCONOCIDO] Si la bitácora se sube como archivo o como enlace: **verificar en el buzón de Moodle**.
+- Los enlaces de la bitácora y del video se tienen que abrir con la cuenta del equipo docente.
+- El bot lo usan solo vos y el equipo docente.
 - El TP es requisito para el certificado.
 
 ### D. Pendientes administrativos
@@ -115,14 +117,15 @@ Trabajás tiempo completo, así que de lunes a viernes solo cuento las noches. L
 3. Guardar el **token** que devuelve en un lugar seguro, fuera del repo. Si se filtra, se revoca con `/revoke` en BotFather.
 4. Usar un bot dedicado al TP, como recomienda el curso.
 
-### 5.2 Clave de la API de OpenAI
-1. Crear o usar una clave en la plataforma de OpenAI. **Pendiente:** confirmar que tenés una clave activa y crédito cargado.
-2. Cargarla en el archivo de configuración o de secretos de Hermes, o como variable de entorno. **Nunca** en un archivo del repo, en la bitácora ni en pantalla durante el video.
-3. El `.gitignore` del repo ya excluye `.env`, `*.key`, `*token*`, `*secret*` y `auth.json`. Igual, antes de cualquier commit, revisar que no haya secretos (`git status` y mirar los archivos).
+### 5.2 Cuenta de ChatGPT (sin clave de API)
+1. Según el PDF oficial, el modelo se conecta con tu cuenta de ChatGPT. Se usa la **cuenta gratuita**; el uso depende de los límites del plan, así que conviene no repetir corridas de más.
+2. Iniciar sesión desde Hermes con el proveedor `openai-codex` (comando exacto: confirmar con la guía del curso). Las credenciales quedan en la carpeta de Hermes, **nunca** en un archivo del repo, en la bitácora ni en pantalla durante el video.
+3. Plan B si el inicio de sesión falla o se agota el uso: un mes de ChatGPT Plus o saldo en la API de OpenAI (USD 5–10 alcanzan para el TP).
+4. El `.gitignore` del repo ya excluye `.env`, `*.key`, `*token*`, `*secret*` y `auth.json`. Igual, antes de cualquier commit, revisar que no haya secretos (`git status` y mirar los archivos).
 
 ### 5.3 Hermes Agent
 1. Crear un **perfil dedicado** al TP (el curso sugiere algo como "curso-tp").
-2. Configurar el modelo de la API de OpenAI en ese perfil. **Pendiente:** qué modelo usar; anotarlo para la tabla de costo.
+2. Configurar el modelo de OpenAI en ese perfil. **Pendiente:** qué modelo usar; anotarlo para la tabla de costo.
 3. Cargar `agente/instrucciones.md` como instrucciones del agente.
 4. Registrar `agente/skills/control-comprobantes.md` como skill (el formato del encabezado que pida Hermes está pendiente de ver en la guía).
 5. Poner el repo como carpeta de trabajo del agente, para que pueda ejecutar `python3 herramientas/control_comprobantes.py …`. Si se usa un MCP de archivos, que `datos/ficticios/` sea de solo lectura.
@@ -136,7 +139,7 @@ Trabajás tiempo completo, así que de lunes a viernes solo cuento las noches. L
 Cuando el agente funcione:
 1. Hacer `/new`, correr el caso normal y pedir `/usage`. Anotar tokens de entrada, de entrada en caché y de salida.
 2. Repetir con una corrida con aprobación.
-3. Tomar los precios oficiales vigentes de OpenAI para el modelo usado.
+3. Tomar los precios publicados de la API de OpenAI para el modelo usado, como referencia (con la cuenta gratuita no hay cobro por token; declarar el supuesto).
 4. Aplicar la fórmula que ya está en la bitácora (§5):
 
 ```
@@ -182,11 +185,11 @@ Seguir el esquema de `video/guion_video.md`:
 
 | Tiempo | Tramo |
 | --- | --- |
-| 0:00 – 0:30 | Introducción: quién sos, el problema, qué hace el agente, datos ficticios |
-| 0:30 – 2:15 | Demo del caso normal: mandar el lote 1, mostrar resumen, "a revisar", borrador y pedido de aprobación |
-| 2:15 – 3:30 | Rechazo por permisos y aprobación (con pendientes y luego aprobada) |
-| 3:30 – 4:00 | Decisión de diseño y error, **con tus palabras, sin leer** |
-| 4:00 – 5:00 | Límites y costo (números medidos) |
+| 0:00 – 0:30 | El problema: qué tarea resuelve y para quién; datos ficticios |
+| 0:30 – 1:15 | Cómo está armado: qué construiste con Codex, qué herramientas usa y dónde corre |
+| 1:15 – 3:15 | Demo en Telegram: caso normal de punta a punta, rechazo por permisos y aprobación (con pendientes y luego aprobada) |
+| 3:15 – 4:00 | Una decisión de diseño y un error, **con tus palabras, sin leer** |
+| 4:00 – 5:00 | Límites y costo (costo estimado con tokens medidos) |
 
 **Antes de grabar:**
 - [ ] El agente pasa las pruebas de §6.
@@ -199,7 +202,7 @@ Seguir el esquema de `video/guion_video.md`:
 
 **Grabación:** sirve cualquier grabador; la guía de Zoom es recomendada pero no obligatoria. No hace falta mostrar la cara. Grabar la conversación de Telegram completa, sin cortes.
 
-**Después:** revisar que dure ≤ 5:00, que se escuche bien y que estén los 4 tramos. Subir a YouTube como **no listado** o a Drive con acceso para el equipo docente; verificar el acceso y pegar el enlace en `video/enlace.txt`.
+**Después:** revisar que dure ≤ 5:00, que se escuche bien y que estén los 5 bloques. Subir a YouTube como **no listado** o a Drive con acceso para el equipo docente; verificar el acceso y pegar el enlace en `video/enlace.txt`.
 
 ---
 
@@ -209,7 +212,7 @@ Seguir el esquema de `video/guion_video.md`:
 | --- | --- | --- |
 | El PDF oficial pide algo distinto a la consigna reconstruida | Rehacer partes | Bajarlo el miércoles y comparar |
 | La configuración de Hermes o Telegram se traba | Atrasa todas las pruebas | Arrancar el miércoles; usar las guías del curso; si el jueves sigue trabado, preguntar en el foro |
-| No hay clave de OpenAI activa o sin crédito | No se puede probar el agente | Verificar el miércoles |
+| El inicio de sesión con ChatGPT falla o se agota el uso del plan gratuito | No se puede probar el agente | Probarlo el miércoles; plan B: ChatGPT Plus o saldo en la API |
 | Poco tiempo por el trabajo en el banco | Entrega apurada | Bloques cortos de noche, buffers el sábado y domingo a la mañana, subir antes de las 21:00 del domingo |
 | El agente calcula por su cuenta o aprueba sin permiso | Falla casos de prueba | Ajustar instrucciones o skill; registrar como iteración |
 | El video pasa de 5 minutos o la corrida tarda | Incumple el requisito | Ensayo cronometrado; muestra chica aclarada |

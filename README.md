@@ -12,7 +12,7 @@ Este proyecto propone un agente que recibe un lote de comprobantes por Telegram,
 
 ## Cómo funciona
 
-- **El agente** (Hermes Agent con un modelo de la API de OpenAI, conectado a Telegram) conversa con el usuario, decide qué hacer, explica los resultados y pide la aprobación.
+- **El agente** (Hermes Agent con un modelo de OpenAI conectado con la cuenta de ChatGPT, y un bot de Telegram) conversa con el usuario, decide qué hacer, explica los resultados y pide la aprobación.
 - **El código** (\`herramientas/control_comprobantes.py\`) hace todos los cálculos y controles. El agente no calcula "de memoria".
 - **La persona** revisa el borrador y decide: aprobar, pedir correcciones o dejar comprobantes pendientes.
 
@@ -116,8 +116,8 @@ Genera \`<nombre>_final.csv\` sin borrar el borrador. **Solo se ejecuta después
 2. Cargar \`agente/instrucciones.md\` como instrucciones del agente (**completar según la guía del curso**).
 3. Registrar \`agente/skills/control-comprobantes.md\` como skill (**completar según la guía del curso**).
 4. Darle al agente acceso a la herramienta \`herramientas/control_comprobantes.py\` y a las carpetas \`datos/\` (**completar según la guía del curso**). Si se usa un MCP de archivos, conviene que \`datos/ficticios/\` sea de solo lectura.
-5. Conectar el bot de Telegram al Gateway de Hermes (**completar según la guía del curso**).
-6. Guardar el token del bot y la clave de la API de OpenAI en variables de entorno o en el archivo de secretos de Hermes, **nunca** en el repo.
+5. Conectar el bot de Telegram al Gateway de Hermes y restringirlo a los usuarios autorizados (solo el alumno y el equipo docente) (**completar según la guía del curso**).
+6. Iniciar sesión con la cuenta de ChatGPT en Hermes (no hace falta clave de API) y guardar el token del bot en variables de entorno o en el archivo de secretos de Hermes, **nunca** en el repo. Ver `agente/config_hermes_plantilla.md`.
 7. Probar desde Telegram los casos de \`pruebas/casos_de_prueba.md\`.
 
 ## Datos
