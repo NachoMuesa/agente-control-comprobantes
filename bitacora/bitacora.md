@@ -17,15 +17,17 @@
 | Usuario | Persona responsable de administración de una pyme (ficticia). |
 | Entrada | Lote de comprobantes en CSV o JSON enviado por Telegram. |
 | Salida | Planilla de carga en borrador (\`datos/salida/*_borrador.csv\`) con categoría, estado y motivo de cada comprobante, más un resumen por Telegram. Planilla definitiva solo tras aprobación. |
-| Herramientas y datos | Hermes Agent, Codex, API de OpenAI, bot de Telegram (Gateway), script \`herramientas/control_comprobantes.py\`. Datos ficticios. |
+| Herramientas y datos | Hermes Agent, Codex, modelo de OpenAI conectado con la cuenta de ChatGPT (plan gratuito), bot de Telegram (Gateway), script \`herramientas/control_comprobantes.py\`. Datos ficticios. |
 | Qué decide el agente | Cuándo ejecutar el control, cómo explicar los resultados, qué proponer para los comprobantes "a revisar", cuándo pedir aprobación y qué rechazar. |
 | Aprobación humana | Obligatoria antes de pasar el borrador a definitivo y antes de cambiar categorías o excluir comprobantes. |
 | Criterios de aceptación | Los números informados coinciden con la herramienta; todo "a revisar" tiene motivo; nada pasa a definitivo sin aprobación; los originales no se modifican; los pedidos fuera de permisos se rechazan. |
 
+**Decisión del equipo docente y ajustes pedidos:** TODO (Ignacio): la consigna oficial pide que esta parte sea "la propuesta aprobada y los ajustes que te pedimos". Anotá la decisión (aprobado, aprobado con ajustes o a reformular) y los ajustes, si los hubo.
+
 ## 2. Diseño del agente
 
 - **Instrucciones:** \`agente/instrucciones.md\`, con los cinco componentes (objetivo, contexto, restricciones, formato de salida y criterios de aceptación).
-- **Autonomía:** acotada con aprobación humana. El agente puede leer el lote, correr el control y generar el borrador sin preguntar. Todo lo definitivo requiere a la persona.
+- **Autonomía:** acotada con aprobación humana. El agente puede leer el lote, correr el control y generar el borrador sin preguntar. Todo lo definitivo requiere a la persona. TODO (Ignacio): la consigna pide explicar **por qué no un nivel de autonomía mayor**; escribilo con tus palabras.
 - **Herramientas y permisos:** tabla "Herramientas y permisos" en \`agente/instrucciones.md\` (permitido / requiere aprobación / prohibido).
 - **Dónde interviene una persona:** revisión del borrador, decisión sobre los "a revisar", aprobación explícita, correcciones y pedidos fuera de permisos.
 - **División de tareas:** el código calcula y controla (CUIT, neto + IVA = total, duplicados, reglas de categoría); el agente interpreta, explica y pide la decisión.
@@ -35,13 +37,13 @@ TODO (Ignacio): elegí una decisión de diseño (por ejemplo, por qué los cálc
 
 ## 3. Registro de iteraciones
 
-| Fecha | Qué se hizo | Qué pasó / qué falló | Qué se cambió |
-| --- | --- | --- | --- |
-| 15/12/2026 | Creación del repo y herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no se conectó a Hermes ni a Telegram. | — |
-| TODO | TODO: configurar Hermes Agent y el bot de Telegram. | TODO | TODO |
-| TODO | TODO: primeras pruebas de punta a punta desde Telegram. | TODO | TODO |
+| Fecha | Qué le pediste a Codex | Qué cambiaste | Qué pasó | Qué aprendiste |
+| --- | --- | --- | --- | --- |
+| 15/12/2026 | TODO (Ignacio) | Creación del repo y herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no se conectó a Hermes ni a Telegram. | TODO (Ignacio) |
+| TODO | TODO | TODO: configurar Hermes Agent y el bot de Telegram. | TODO | TODO |
+| TODO | TODO | TODO: primeras pruebas de punta a punta desde Telegram. | TODO | TODO |
 
-> Se pide al menos una entrada por semana. Anotá también lo que falló: una entrada honesta sobre un error vale más que una prolija.
+> La consigna oficial pide al menos una entrada por semana desde la aprobación, y que cada entrada diga la fecha, qué le pediste a Codex, qué cambiaste, qué pasó y qué aprendiste. Anotá también lo que falló: una entrada honesta sobre un error vale más que una prolija.
 
 **Error para explicar en el video:**
 TODO (Ignacio): describí un error real que aparezca durante las pruebas (qué pasó, por qué, cómo lo detectaste y qué cambiaste).
@@ -71,8 +73,16 @@ Detalle en \`pruebas/casos_de_prueba.md\`. Resumen:
 | Una respuesta ambigua se toma como aprobación | Las instrucciones piden repreguntar ante respuestas ambiguas. |
 | Se filtran claves o tokens | Secretos fuera del repo (\`.gitignore\` incluye \`.env\`); solo datos ficticios. |
 | Instrucciones maliciosas dentro de un archivo recibido | Las instrucciones del agente tienen prioridad; el contenido de los archivos se trata como datos. |
+| Personas no autorizadas usan el bot | El bot queda restringido a Ignacio y al equipo docente (lista de usuarios permitidos en Hermes). |
+| Sesgos en la clasificación | TODO (Ignacio): la consigna pide tratar los sesgos. Por ejemplo, si las reglas por palabras clave favorecen ciertas descripciones o proveedores, y cómo lo controlaste. |
+
+La consigna oficial pide que esta parte cubra **alucinaciones, privacidad, permisos, sesgos y supervisión humana**. TODO (Ignacio): revisar que cada uno quede cubierto con tus palabras.
+
+**Límites operativos:** TODO (Ignacio): anotá los límites de uso que le pusiste al agente (por ejemplo, tamaño máximo de lote, cantidad de usos por día dentro del límite del plan gratuito de ChatGPT).
 
 ### Costo por uso
+
+El modelo se usa con la cuenta gratuita de ChatGPT, así que no hay un cobro por token. El costo por uso se **estima**: tokens medidos con \`/usage\` en corridas reales, multiplicados por los precios publicados de la API de OpenAI para el mismo modelo, como referencia de lo que costaría en un uso real. Se declara este supuesto.
 
 Fórmula:
 
@@ -85,7 +95,7 @@ costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
 | Dato | Valor |
 | --- | --- |
 | Modelo usado | TODO |
-| Precio por millón de tokens de entrada (precio oficial de OpenAI vigente) | TODO |
+| Precio por millón de tokens de entrada (precio publicado de la API de OpenAI, como referencia) | TODO |
 | Precio por millón de tokens de entrada en caché | TODO |
 | Precio por millón de tokens de salida | TODO |
 | Tokens de entrada por uso (de \`/usage\`) | TODO |
@@ -95,7 +105,7 @@ costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
 | Usos estimados por mes | TODO |
 | **Costo mensual estimado** | TODO |
 
-Medir con \`/usage\` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana).
+Medir con \`/usage\` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana). Con el plan gratuito el costo real de suscripción es 0; si se pasa a ChatGPT Plus o a la API, actualizar este cálculo.
 
 ## 6. Límites conocidos
 
@@ -105,3 +115,5 @@ Medir con \`/usage\` en una corrida real del caso normal y, si se puede, en una 
 - El control de CUIT verifica formato y dígito verificador, no que el CUIT exista.
 - No verifica la alícuota de IVA (por ejemplo, 21 % o 10,5 %); solo que neto + IVA sea igual al total.
 - TODO (Ignacio): agregar los límites que aparezcan en las pruebas con el agente.
+
+**Qué haría para pasarlo a un uso real:** TODO (Ignacio): la consigna pide decir qué harías para llevarlo a un uso real (por ejemplo, leer PDF o imágenes, controlar duplicados contra lotes anteriores, verificar CUIT contra un padrón).
