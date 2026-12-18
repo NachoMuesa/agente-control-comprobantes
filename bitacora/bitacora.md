@@ -94,16 +94,16 @@ costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
 
 | Dato | Valor |
 | --- | --- |
-| Modelo usado | TODO |
-| Precio por millón de tokens de entrada (precio publicado de la API de OpenAI, como referencia) | TODO |
-| Precio por millón de tokens de entrada en caché | TODO |
-| Precio por millón de tokens de salida | TODO |
-| Tokens de entrada por uso (de `/usage`) | TODO |
-| Tokens de entrada en caché por uso | TODO |
-| Tokens de salida por uso | TODO |
-| **Costo por uso** | TODO |
-| Usos estimados por mes | TODO |
-| **Costo mensual estimado** | TODO |
+| Modelo usado | `gpt-6-luna` (razonamiento medio) |
+| Precio por millón de tokens de entrada (precio publicado de la API de OpenAI, como referencia) | USD 0,10 |
+| Precio por millón de tokens de entrada en caché | USD 0,01 |
+| Precio por millón de tokens de salida | USD 0,50 |
+| Tokens de entrada por uso (de `/usage`) | 16.273 |
+| Tokens de entrada en caché por uso | 134.202 (calculado a partir del total de `/usage`) |
+| Tokens de salida por uso | 1.053 |
+| **Costo por uso** | USD 0,0035 (estimado a precios de la API; con el plan gratuito el costo real es 0) |
+| Usos estimados por mes | 22 (un lote por día hábil; supuesto) |
+| **Costo mensual estimado** | USD 0,08 |
 
 Medir con `/usage` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana). Con el plan gratuito el costo real de suscripción es 0; si se pasa a ChatGPT Plus o a la API, actualizar este cálculo.
 
