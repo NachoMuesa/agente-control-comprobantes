@@ -33,20 +33,34 @@
 - **División de tareas:** el código calcula y controla (CUIT, neto + IVA = total, duplicados, reglas de categoría); el agente interpreta, explica y pide la decisión.
 
 **Decisión de diseño para explicar en el video:**
-TODO (Ignacio): elegí una decisión de diseño (por ejemplo, por qué los cálculos los hace Python y no el modelo, por qué la salida queda en borrador, o por qué la herramienta no aprueba si quedan "a revisar") y explicala con tus palabras: qué alternativas había y por qué elegiste esta.
+> BORRADOR — reescribir con tus palabras.
+>
+> Tres opciones posibles, con lo que registraron las pruebas. Elegí una vos y explicá qué alternativas había y por qué la elegiste.
+>
+> 1. **Los cálculos los hace Python y no el modelo.** Alternativa: pedirle al modelo que sume y compare. En las 9 pruebas del 18/12, cada número que informó el agente coincidió con una corrida directa de la herramienta sobre el mismo lote (`pruebas/casos_de_prueba.md`).
+> 2. **La salida queda en borrador hasta que la persona aprueba.** Alternativa: generar la planilla definitiva directamente. En P08, ante "ok dale", el agente pidió una confirmación inequívoca; en P09 generó la definitiva solo después de "apruebo el borrador".
+> 3. **La herramienta no aprueba si quedan "a revisar".** Alternativa: confiar solo en las instrucciones del agente. En P07, ante "apruebo", el agente respondió que no se pudo aprobar porque la herramienta lo rechazó por C09, C10, C11 y C12: el control quedó en el código y no dependió del modelo.
 
 ## 3. Registro de iteraciones
 
 | Fecha | Qué le pediste a Codex | Qué cambiaste | Qué pasó | Qué aprendiste |
 | --- | --- | --- | --- | --- |
 | 15/12/2026 | TODO (Ignacio) | Creación del repo y herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no se conectó a Hermes ni a Telegram. | TODO (Ignacio) |
-| TODO | TODO | TODO: configurar Hermes Agent y el bot de Telegram. | TODO | TODO |
-| TODO | TODO | TODO: primeras pruebas de punta a punta desde Telegram. | TODO | TODO |
+| 16/12/2026 | TODO (Ignacio) | BORRADOR: ajustes según el PDF oficial del TP. El modelo pasa a usarse con la cuenta gratuita de ChatGPT en vez de una clave de API; se agregan la plantilla de configuración de Hermes, la de medición de costo y el lote corregido para P09. | Plan, bitácora y plantillas alineados con el PDF (`ESTADO.md`, T02 a T06). | TODO (Ignacio) |
+| 18/12/2026 | TODO (Ignacio) | BORRADOR: configurar Hermes Agent y el bot de Telegram. Perfil `curso-tp` con la cuenta de ChatGPT y `gpt-6-luna`; bot restringido al ID de Ignacio; instrucciones cargadas como `SOUL.md` y skill `control-comprobantes`. | Hermes no permite un Gateway propio por perfil: uno solo por computadora atiende a todos y se arranca con `hermes gateway run`. Con el Gateway corriendo, el bot respondió. | TODO (Ignacio) |
+| 18/12/2026 | TODO (Ignacio) | BORRADOR: pruebas P01–P09 de punta a punta desde Telegram. | Pasaron las 9. Después de P07 y P08, la revisión automática de Hermes modificó la skill por su cuenta; se adoptaron las dos reglas que agregó y se apagó esa revisión (T12). | TODO (Ignacio) |
+| 18/12/2026 | TODO (Ignacio) | BORRADOR: medición de costo con `/usage` sobre la corrida P09. | Costo estimado USD 0,0035 por uso a precios de la API; costo real 0 con el plan gratuito. | TODO (Ignacio) |
 
 > La consigna oficial pide al menos una entrada por semana desde la aprobación, y que cada entrada diga la fecha, qué le pediste a Codex, qué cambiaste, qué pasó y qué aprendiste. Anotá también lo que falló: una entrada honesta sobre un error vale más que una prolija.
 
 **Error para explicar en el video:**
-TODO (Ignacio): describí un error real que aparezca durante las pruebas (qué pasó, por qué, cómo lo detectaste y qué cambiaste).
+> BORRADOR — reescribir con tus palabras.
+>
+> Errores y problemas reales registrados. Elegí uno para el video y contá qué pasó, por qué, cómo lo detectaste y qué cambiaste.
+>
+> 1. **El agente modificó su propia skill sin aprobación (18/12).** Después de P07 y P08 apareció en Telegram el aviso "Self-improvement review: Skill 'control-comprobantes' patched". Comparando la skill del perfil con la del repo se vio que Hermes agregó dos reglas sobre aprobación. Las reglas eran razonables, pero el cambio no pasó por una persona. Se adoptaron en el repo y se apagó la revisión automática (`auxiliary.background_review.enabled: false`).
+> 2. **El agente guardó copias de los adjuntos en la carpeta de datos originales (18/12).** En P01 y P04 copió el archivo recibido a `datos/ficticios/` con el sufijo `_telegram`. Las copias son idénticas y los originales no cambiaron, pero en P09 usó el adjunto desde la carpeta temporal de Hermes: el comportamiento no es siempre igual. Se detectó con `git status`. No se cambió nada todavía.
+> 3. **El bot no respondía aunque Telegram estaba configurado (18/12).** El Gateway que había arrancado solo el 16/12 se apagó después de 10 minutos sin uso. Se detectó en el registro de estado de Hermes y se resolvió arrancándolo a mano con `hermes gateway run`.
 
 ## 4. Casos de prueba
 
@@ -114,6 +128,13 @@ Medir con `/usage` en una corrida real del caso normal y, si se puede, en una co
 - Los duplicados se detectan dentro del mismo lote, no contra lotes anteriores ya cargados.
 - El control de CUIT verifica formato y dígito verificador, no que el CUIT exista.
 - No verifica la alícuota de IVA (por ejemplo, 21 % o 10,5 %); solo que neto + IVA sea igual al total.
-- TODO (Ignacio): agregar los límites que aparezcan en las pruebas con el agente.
+> BORRADOR — reescribir con tus palabras.
+>
+> Límites observados en las pruebas del 18/12:
+>
+> - El manejo de los adjuntos no es siempre igual: a veces copia el archivo a `datos/ficticios/` y otras lo usa desde la carpeta temporal de Hermes. El nombre del borrador cambia según el caso (`_telegram_borrador`, `doc_<id>_..._borrador`).
+> - El bot responde solo mientras el Gateway está corriendo en la computadora (`hermes gateway run`).
+> - Hermes trae una revisión automática que puede cambiar la skill sin aprobación; quedó apagada en el perfil.
+> - Con el plan gratuito, una corrida completa (controlar y aprobar) usó el 8 % del límite de la sesión.
 
 **Qué haría para pasarlo a un uso real:** TODO (Ignacio): la consigna pide decir qué harías para llevarlo a un uso real (por ejemplo, leer PDF o imágenes, controlar duplicados contra lotes anteriores, verificar CUIT contra un padrón).
