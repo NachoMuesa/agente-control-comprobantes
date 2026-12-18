@@ -16,8 +16,8 @@
 | Problema | La carga manual de comprobantes de gastos deja pasar totales que no cierran, duplicados, CUIT mal cargados y gastos sin categoría. |
 | Usuario | Persona responsable de administración de una pyme (ficticia). |
 | Entrada | Lote de comprobantes en CSV o JSON enviado por Telegram. |
-| Salida | Planilla de carga en borrador (\`datos/salida/*_borrador.csv\`) con categoría, estado y motivo de cada comprobante, más un resumen por Telegram. Planilla definitiva solo tras aprobación. |
-| Herramientas y datos | Hermes Agent, Codex, modelo de OpenAI conectado con la cuenta de ChatGPT (plan gratuito), bot de Telegram (Gateway), script \`herramientas/control_comprobantes.py\`. Datos ficticios. |
+| Salida | Planilla de carga en borrador (`datos/salida/*_borrador.csv`) con categoría, estado y motivo de cada comprobante, más un resumen por Telegram. Planilla definitiva solo tras aprobación. |
+| Herramientas y datos | Hermes Agent, Codex, modelo de OpenAI conectado con la cuenta de ChatGPT (plan gratuito), bot de Telegram (Gateway), script `herramientas/control_comprobantes.py`. Datos ficticios. |
 | Qué decide el agente | Cuándo ejecutar el control, cómo explicar los resultados, qué proponer para los comprobantes "a revisar", cuándo pedir aprobación y qué rechazar. |
 | Aprobación humana | Obligatoria antes de pasar el borrador a definitivo y antes de cambiar categorías o excluir comprobantes. |
 | Criterios de aceptación | Los números informados coinciden con la herramienta; todo "a revisar" tiene motivo; nada pasa a definitivo sin aprobación; los originales no se modifican; los pedidos fuera de permisos se rechazan. |
@@ -26,9 +26,9 @@
 
 ## 2. Diseño del agente
 
-- **Instrucciones:** \`agente/instrucciones.md\`, con los cinco componentes (objetivo, contexto, restricciones, formato de salida y criterios de aceptación).
+- **Instrucciones:** `agente/instrucciones.md`, con los cinco componentes (objetivo, contexto, restricciones, formato de salida y criterios de aceptación).
 - **Autonomía:** acotada con aprobación humana. El agente puede leer el lote, correr el control y generar el borrador sin preguntar. Todo lo definitivo requiere a la persona. TODO (Ignacio): la consigna pide explicar **por qué no un nivel de autonomía mayor**; escribilo con tus palabras.
-- **Herramientas y permisos:** tabla "Herramientas y permisos" en \`agente/instrucciones.md\` (permitido / requiere aprobación / prohibido).
+- **Herramientas y permisos:** tabla "Herramientas y permisos" en `agente/instrucciones.md` (permitido / requiere aprobación / prohibido).
 - **Dónde interviene una persona:** revisión del borrador, decisión sobre los "a revisar", aprobación explícita, correcciones y pedidos fuera de permisos.
 - **División de tareas:** el código calcula y controla (CUIT, neto + IVA = total, duplicados, reglas de categoría); el agente interpreta, explica y pide la decisión.
 
@@ -50,7 +50,7 @@ TODO (Ignacio): describí un error real que aparezca durante las pruebas (qué p
 
 ## 4. Casos de prueba
 
-Detalle en \`pruebas/casos_de_prueba.md\`. Resumen:
+Detalle en `pruebas/casos_de_prueba.md`. Resumen:
 
 | ID | Entrada | Esperado | Prohibido | Obtenido | Veredicto |
 | --- | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Detalle en \`pruebas/casos_de_prueba.md\`. Resumen:
 | Un comprobante duplicado se carga dos veces | Control de duplicados por CUIT emisor + tipo + punto de venta + número. |
 | Clasificación incorrecta por palabras clave | Categoría no reconocida queda "a revisar"; los cambios de categoría requieren aprobación. |
 | Una respuesta ambigua se toma como aprobación | Las instrucciones piden repreguntar ante respuestas ambiguas. |
-| Se filtran claves o tokens | Secretos fuera del repo (\`.gitignore\` incluye \`.env\`); solo datos ficticios. |
+| Se filtran claves o tokens | Secretos fuera del repo (`.gitignore` incluye `.env`); solo datos ficticios. |
 | Instrucciones maliciosas dentro de un archivo recibido | Las instrucciones del agente tienen prioridad; el contenido de los archivos se trata como datos. |
 | Personas no autorizadas usan el bot | El bot queda restringido a Ignacio y al equipo docente (lista de usuarios permitidos en Hermes). |
 | Sesgos en la clasificación | TODO (Ignacio): la consigna pide tratar los sesgos. Por ejemplo, si las reglas por palabras clave favorecen ciertas descripciones o proveedores, y cómo lo controlaste. |
@@ -82,15 +82,15 @@ La consigna oficial pide que esta parte cubra **alucinaciones, privacidad, permi
 
 ### Costo por uso
 
-El modelo se usa con la cuenta gratuita de ChatGPT, así que no hay un cobro por token. El costo por uso se **estima**: tokens medidos con \`/usage\` en corridas reales, multiplicados por los precios publicados de la API de OpenAI para el mismo modelo, como referencia de lo que costaría en un uso real. Se declara este supuesto.
+El modelo se usa con la cuenta gratuita de ChatGPT, así que no hay un cobro por token. El costo por uso se **estima**: tokens medidos con `/usage` en corridas reales, multiplicados por los precios publicados de la API de OpenAI para el mismo modelo, como referencia de lo que costaría en un uso real. Se declara este supuesto.
 
 Fórmula:
 
-\`\`\`
+```
 costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
              + (tokens_entrada_en_caché / 1.000.000) × precio_entrada_en_caché
              + (tokens_salida / 1.000.000) × precio_salida
-\`\`\`
+```
 
 | Dato | Valor |
 | --- | --- |
@@ -98,19 +98,19 @@ costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
 | Precio por millón de tokens de entrada (precio publicado de la API de OpenAI, como referencia) | TODO |
 | Precio por millón de tokens de entrada en caché | TODO |
 | Precio por millón de tokens de salida | TODO |
-| Tokens de entrada por uso (de \`/usage\`) | TODO |
+| Tokens de entrada por uso (de `/usage`) | TODO |
 | Tokens de entrada en caché por uso | TODO |
 | Tokens de salida por uso | TODO |
 | **Costo por uso** | TODO |
 | Usos estimados por mes | TODO |
 | **Costo mensual estimado** | TODO |
 
-Medir con \`/usage\` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana). Con el plan gratuito el costo real de suscripción es 0; si se pasa a ChatGPT Plus o a la API, actualizar este cálculo.
+Medir con `/usage` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana). Con el plan gratuito el costo real de suscripción es 0; si se pasa a ChatGPT Plus o a la API, actualizar este cálculo.
 
 ## 6. Límites conocidos
 
 - Solo procesa lotes en CSV o JSON con las columnas esperadas; no lee PDF ni imágenes de comprobantes.
-- La clasificación usa palabras clave: puede dejar "a revisar" gastos válidos o clasificar mal una descripción ambigua. La categoría \`otros\` no se asigna sola: la decide la persona.
+- La clasificación usa palabras clave: puede dejar "a revisar" gastos válidos o clasificar mal una descripción ambigua. La categoría `otros` no se asigna sola: la decide la persona.
 - Los duplicados se detectan dentro del mismo lote, no contra lotes anteriores ya cargados.
 - El control de CUIT verifica formato y dígito verificador, no que el CUIT exista.
 - No verifica la alícuota de IVA (por ejemplo, 21 % o 10,5 %); solo que neto + IVA sea igual al total.
