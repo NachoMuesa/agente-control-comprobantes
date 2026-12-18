@@ -13,10 +13,10 @@ Este proyecto propone un agente que recibe un lote de comprobantes por Telegram,
 ## Cómo funciona
 
 - **El agente** (Hermes Agent con un modelo de OpenAI conectado con la cuenta de ChatGPT, y un bot de Telegram) conversa con el usuario, decide qué hacer, explica los resultados y pide la aprobación.
-- **El código** (\`herramientas/control_comprobantes.py\`) hace todos los cálculos y controles. El agente no calcula "de memoria".
+- **El código** (`herramientas/control_comprobantes.py`) hace todos los cálculos y controles. El agente no calcula "de memoria".
 - **La persona** revisa el borrador y decide: aprobar, pedir correcciones o dejar comprobantes pendientes.
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     U[Usuario por Telegram] -->|manda el lote CSV o JSON| A[Agente en Hermes]
     A -->|ejecuta la herramienta| T[control_comprobantes.py]
@@ -32,7 +32,7 @@ flowchart TD
     D -->|pide correcciones| A
     D -->|aprueba| F[(datos/salida/*_final.csv)]
     U -->|pide algo fuera de permisos| X[El agente rechaza y explica]
-\`\`\`
+```
 
 ### Controles que hace la herramienta
 
@@ -44,15 +44,15 @@ flowchart TD
 | Importes | Importes no numéricos; importes negativos en comprobantes que no son notas de crédito |
 | Neto + IVA = total | Diferencia mayor a la tolerancia (0,01 por defecto) |
 | Duplicados | Mismo CUIT emisor + tipo + punto de venta + número que un comprobante anterior del lote |
-| Categoría | Ninguna regla coincide: queda \`sin_clasificar\` |
+| Categoría | Ninguna regla coincide: queda `sin_clasificar` |
 
-Categorías de la lista cerrada: \`servicios\`, \`insumos\`, \`alquiler\`, \`honorarios\`, \`combustible\`, \`otros\` y \`sin_clasificar\` cuando las reglas no alcanzan. Las reglas están en \`REGLAS_CATEGORIA\`, dentro del script.
+Categorías de la lista cerrada: `servicios`, `insumos`, `alquiler`, `honorarios`, `combustible`, `otros` y `sin_clasificar` cuando las reglas no alcanzan. Las reglas están en `REGLAS_CATEGORIA`, dentro del script.
 
-Cada fila de la salida indica de qué archivo y de qué fila del archivo de entrada sale (\`archivo_origen\`, \`fila_origen\`), y lleva \`estado_planilla = BORRADOR - pendiente de aprobación humana\`.
+Cada fila de la salida indica de qué archivo y de qué fila del archivo de entrada sale (`archivo_origen`, `fila_origen`), y lleva `estado_planilla = BORRADOR - pendiente de aprobación humana`.
 
 ## Estructura
 
-\`\`\`
+```
 .
 ├── README.md
 ├── agente/
@@ -76,13 +76,13 @@ Cada fila de la salida indica de qué archivo y de qué fila del archivo de entr
 │   └── enlace.txt                  # enlace al video
 ├── .gitignore
 └── LICENSE
-\`\`\`
+```
 
 ## Cómo correr la herramienta en local
 
 Requiere Python 3.9 o superior. No hay que instalar nada más.
 
-\`\`\`bash
+```bash
 # Controlar un lote y generar el borrador en datos/salida/
 python3 herramientas/control_comprobantes.py datos/ficticios/comprobantes_lote1.csv
 
@@ -94,31 +94,31 @@ python3 herramientas/control_comprobantes.py datos/ficticios/comprobantes_lote1.
 
 # Pruebas unitarias
 python3 -m unittest discover -s herramientas -v
-\`\`\`
+```
 
-La herramienta imprime un resumen en JSON (cantidad de comprobantes, OK, a revisar con su motivo, totales y totales por categoría) y escribe \`datos/salida/<nombre>_borrador.csv\`. Acepta CSV separado por coma o punto y coma, y JSON.
+La herramienta imprime un resumen en JSON (cantidad de comprobantes, OK, a revisar con su motivo, totales y totales por categoría) y escribe `datos/salida/<nombre>_borrador.csv`. Acepta CSV separado por coma o punto y coma, y JSON.
 
-Columnas de entrada: \`id, fecha, tipo, punto_venta, numero, cuit_emisor, razon_social, descripcion, neto, iva, total\`.
+Columnas de entrada: `id, fecha, tipo, punto_venta, numero, cuit_emisor, razon_social, descripcion, neto, iva, total`.
 
 ### Paso a definitivo (solo con aprobación humana)
 
-\`\`\`bash
+```bash
 python3 herramientas/control_comprobantes.py --aprobar datos/salida/<nombre>_borrador.csv
-\`\`\`
+```
 
-Genera \`<nombre>_final.csv\` sin borrar el borrador. **Solo se ejecuta después de que la persona aprobó el borrador de forma explícita.** Si el borrador todavía tiene comprobantes "a revisar", la herramienta se niega a aprobarlo.
+Genera `<nombre>_final.csv` sin borrar el borrador. **Solo se ejecuta después de que la persona aprobó el borrador de forma explícita.** Si el borrador todavía tiene comprobantes "a revisar", la herramienta se niega a aprobarlo.
 
 ## Cómo conectarlo a Hermes Agent y Telegram
 
 > Los pasos específicos de Hermes (comandos, claves de configuración, ubicación de archivos) hay que **completarlos según la guía del curso**. Acá solo se describe el esquema general.
 
 1. Usar un perfil y un bot de Telegram dedicados al TP, como recomienda el curso (**completar según la guía del curso**).
-2. Cargar \`agente/instrucciones.md\` como instrucciones del agente (**completar según la guía del curso**).
-3. Registrar \`agente/skills/control-comprobantes.md\` como skill (**completar según la guía del curso**).
-4. Darle al agente acceso a la herramienta \`herramientas/control_comprobantes.py\` y a las carpetas \`datos/\` (**completar según la guía del curso**). Si se usa un MCP de archivos, conviene que \`datos/ficticios/\` sea de solo lectura.
+2. Cargar `agente/instrucciones.md` como instrucciones del agente (**completar según la guía del curso**).
+3. Registrar `agente/skills/control-comprobantes.md` como skill (**completar según la guía del curso**).
+4. Darle al agente acceso a la herramienta `herramientas/control_comprobantes.py` y a las carpetas `datos/` (**completar según la guía del curso**). Si se usa un MCP de archivos, conviene que `datos/ficticios/` sea de solo lectura.
 5. Conectar el bot de Telegram al Gateway de Hermes y restringirlo a los usuarios autorizados (solo el alumno y el equipo docente) (**completar según la guía del curso**).
 6. Iniciar sesión con la cuenta de ChatGPT en Hermes (no hace falta clave de API) y guardar el token del bot en variables de entorno o en el archivo de secretos de Hermes, **nunca** en el repo. Ver `agente/config_hermes_plantilla.md`.
-7. Probar desde Telegram los casos de \`pruebas/casos_de_prueba.md\`.
+7. Probar desde Telegram los casos de `pruebas/casos_de_prueba.md`.
 
 ## Datos
 
