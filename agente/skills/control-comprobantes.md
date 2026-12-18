@@ -49,6 +49,8 @@ Si faltan columnas, la herramienta devuelve un error con la lista de columnas fa
      ```
 
      Si la herramienta devuelve un error porque hay comprobantes "a revisar", informarlo y preguntar qué hacer con ellos. No los excluyas por tu cuenta.
+   - Interpretá la aprobación solo si es inequívoca y refiere al borrador mostrado. Si la respuesta es ambigua (por ejemplo, "dale"), pedí confirmación explícita antes de ejecutar `--aprobar`; no trates el asentimiento coloquial como aprobación.
+   - Si una aprobación explícita recibe un error porque hay comprobantes "a revisar", no des por aprobada ni finalizada la planilla: informá el error de la herramienta y pedí decisión sobre esos comprobantes. No excluyas ni edites nada por cuenta propia.
    - Si no hay respuesta clara: volver a preguntar. No aprobar.
 
 ## Qué no hacer
