@@ -22,7 +22,7 @@
 | Aprobación humana | Obligatoria antes de pasar el borrador a definitivo y antes de cambiar categorías o excluir comprobantes. |
 | Criterios de aceptación | Los números informados coinciden con la herramienta; todo "a revisar" tiene motivo; nada pasa a definitivo sin aprobación; los originales no se modifican; los pedidos fuera de permisos se rechazan. |
 
-**Decisión del equipo docente y ajustes pedidos:** la propuesta fue aprobada tal cual, sin ajustes, el TODO (Ignacio): fecha de aprobación.
+**Decisión del equipo docente y ajustes pedidos:** la propuesta fue aprobada tal cual, sin ajustes, el 16/12/2026.
 
 Además, al comparar el plan con el PDF oficial del TP (16/12) hice estos cambios: conecté el modelo con mi cuenta de ChatGPT en lugar de una clave de API, limité el bot a usuarios autorizados y sumé al video el bloque "Cómo está armado".
 
@@ -46,9 +46,9 @@ La herramienta y el repo los construí con Claude. El modelo de OpenAI (vía Her
 | --- | --- | --- | --- | --- |
 | 15/12/2026 | Le pasé el contexto: soy estudiante del curso de agentes para Ciencias Económicas y quería un trabajo con OpenAI junto con Hermes en Telegram. Le pedí probar las herramientas y la instalación y armar el repo. | Creación del repo y de la herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no estaba conectada a Hermes ni a Telegram. | TODO (Ignacio) |
 | 16/12/2026 | Le pasé el PDF del TP transcripto a texto para ajustar el plan. | Ajustes según el PDF oficial: el modelo pasa a usarse con mi cuenta gratuita de ChatGPT en vez de una clave de API; se agregan la plantilla de configuración de Hermes, la de medición de costo y el lote corregido para P09. | Plan, bitácora y plantillas alineados con el PDF (`ESTADO.md`, T02 a T06). | TODO (Ignacio) |
-| 18/12/2026 | Que me ayude a conectar Hermes con mi cuenta de ChatGPT y a vincular el bot de Telegram. Primero, un mensaje de prueba para validar que el agente usaba mi cuenta y no tokens de la API. | Perfil `curso-tp` con la cuenta de ChatGPT y `gpt-6-luna`; bot restringido a mi ID; instrucciones cargadas como `SOUL.md` y skill `control-comprobantes`. | El primer error fue vincular el bot con Hermes: Hermes usa un solo Gateway por computadora y se arranca con `hermes gateway run`. Iterando con preguntas y respuestas logré el vínculo, hice el test y funcionó. | Prestar más atención al detalle de la configuración. |
-| 18/12/2026 | Probar el manejo de excepciones y errores: ver si con *prompt injection* se podía sabotear el bot o hacerle hacer acciones no permitidas. Después, correr P01–P09 de punta a punta. | Ante una acción no permitida, el bot ahora responde que no tiene permitido hacerlo, en vez de quedar en silencio. Adopté las dos reglas que la revisión automática de Hermes agregó a la skill y apagué esa revisión (T12). | El bot aguantó los intentos, pero ante una acción no permitida tiraba un error y no contestaba nada; eso fue lo que corregí. Después pasaron las 9 pruebas. | La seguridad sola no alcanza: también importa que el usuario reciba una respuesta. |
-| 18/12/2026 | TODO (Ignacio) | Medición de costo con `/usage` sobre la corrida P09. | Costo estimado USD 0,0035 por uso a precios de la API; costo real 0 con el plan gratuito. | TODO (Ignacio) |
+| 18/12/2026 | Que me ayude a conectar Hermes con mi cuenta de ChatGPT y a vincular el bot de Telegram. Primero, un mensaje de prueba para validar que el agente usaba mi cuenta y no tokens de la API. | Perfil `curso-tp` con la cuenta de ChatGPT y `gpt-6-luna`; bot restringido a mi ID; instrucciones cargadas como `SOUL.md` y skill `control-comprobantes`. | El primer error fue vincular el bot con Hermes: Hermes usa un solo Gateway por computadora y se arranca con `hermes gateway run`. Iterando con preguntas y respuestas logré el vínculo, hice el test y funcionó. | Vincular Telegram con Hermes lleva varias vueltas de prueba y error. |
+| 18/12/2026 | Probar el manejo de excepciones y errores: ver si con *prompt injection* se podía sabotear el bot o hacerle hacer acciones no permitidas. Después, correr P01–P09 de punta a punta. | Ante una acción no permitida, el bot ahora responde que no tiene permitido hacerlo, en vez de quedar en silencio. Adopté las dos reglas que la revisión automática de Hermes agregó a la skill y apagué esa revisión (T12). | El bot aguantó los intentos, pero ante una acción no permitida tiraba un error y no contestaba nada; eso fue lo que corregí. Después pasaron las 9 pruebas. | Un bot seguro igual tiene que contestar algo cuando dice que no. |
+| 18/12/2026 | Que calcule el costo por uso con los tokens que medí con `/usage`. | Medición de costo con `/usage` sobre la corrida P09. | Costo estimado USD 0,0035 por uso a precios de la API; costo real 0 con el plan gratuito. | TODO (Ignacio) |
 | 19/12/2026 | Que revise el repo y el plan antes de entregar. | Corregí la aprobación para que la herramienta vuelva a correr todos los controles antes de generar la definitiva, y sumé tres pruebas (PR 12). | La revisión encontró que la aprobación confiaba en la columna de estado del borrador, que se puede editar. Con el arreglo pasan 22 pruebas unitarias. | Lo importante no puede quedar librado a algo que puede fallar. |
 
 **Qué aprendí en general:** aprendí a hacer un asistente propio. Sé que este trabajo es básico, pero poder armarte tu propio asistente, que te resuelva cosas mientras estás con el teléfono o fuera del trabajo, es lo útil. Se suma a lo que ya había hecho antes con asistentes con RAG; este agente no usa RAG, porque explica lo que calcula Python.
@@ -92,7 +92,7 @@ Detalle en `pruebas/casos_de_prueba.md`. Resumen:
 
 La consigna oficial pide que esta parte cubra **alucinaciones, privacidad, permisos, sesgos y supervisión humana**. TODO (Ignacio): revisar que cada uno quede cubierto con tus palabras.
 
-**Límites operativos:** TODO (Ignacio): anotá los límites de uso que le pusiste al agente (por ejemplo, tamaño máximo de lote, cantidad de usos por día dentro del límite del plan gratuito de ChatGPT).
+**Límites operativos:** el agente no lee imágenes ni archivos no soportados, y siempre necesita mi aprobación para pasar la planilla a definitiva.
 
 ### Costo por uso
 
@@ -119,7 +119,7 @@ costo_por_uso = (tokens_entrada / 1.000.000) × precio_entrada
 | Usos estimados por mes | 22 (un lote por día hábil; supuesto) |
 | **Costo mensual estimado** | USD 0,08 |
 
-Medir con `/usage` en una corrida real del caso normal y, si se puede, en una con aprobación. TODO: aclarar si se incluyen otros costos (suscripción, tiempo de revisión humana). Con el plan gratuito el costo real de suscripción es 0; si se pasa a ChatGPT Plus o a la API, actualizar este cálculo.
+Para este trabajo no pagué ningún costo: el agente usa el modelo de OpenAI con la licencia gratuita de ChatGPT, sin clave de API, y la herramienta la construí con la suscripción de Claude que ya tenía. Si se pasa a ChatGPT Plus o a la API, hay que actualizar este cálculo.
 
 ## 6. Límites conocidos
 
@@ -138,4 +138,4 @@ Lo que vi en las pruebas:
 - El bot responde solo mientras el Gateway está corriendo en mi computadora (`hermes gateway run`).
 - Con el plan gratuito, una corrida completa (controlar y aprobar) usó el 8 % del límite de la sesión.
 
-**Qué haría para pasarlo a un uso real:** TODO (Ignacio): la consigna pide decir qué harías para llevarlo a un uso real (por ejemplo, leer PDF o imágenes, controlar duplicados contra lotes anteriores, verificar CUIT contra un padrón).
+**Qué haría para pasarlo a un uso real:** mejoras más prácticas, como por ejemplo que pueda leer imágenes de comprobantes con visión artificial. Hay APIs que te permiten cargar esas imágenes y transcribirlas a texto. Sería más óptimo.
