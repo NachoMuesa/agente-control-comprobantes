@@ -9,7 +9,7 @@ La estructura sigue la sugerida por el PDF (30 s, 45 s, 2 min, 45 s, 1 min).
 | Tiempo | Tramo | Puntos |
 | --- | --- | --- |
 | 0:00 – 0:30 | El problema | Quién sos. El problema: control manual de comprobantes de gastos en una pyme, y para quién. Aclarar que los datos son ficticios. |
-| 0:30 – 1:15 | Cómo está armado | Qué construiste con Codex (herramienta de control, skill, instrucciones), qué herramientas usa el agente y dónde corre (Hermes con un modelo de OpenAI conectado con la cuenta de ChatGPT, bot de Telegram). |
+| 0:30 – 1:15 | Cómo está armado | Qué construiste con Claude (herramienta de control, skill, instrucciones), qué herramientas usa el agente y dónde corre (Hermes con un modelo de OpenAI conectado con la cuenta de ChatGPT, bot de Telegram). |
 | 1:15 – 3:15 | Demo en Telegram | Caso normal: mandar `comprobantes_lote1.csv` y pedir el control; mostrar resumen, OK y "a revisar" con motivos (duplicado C09, IVA C10, categoría C11, CUIT C12), el borrador y el pedido de aprobación. Después, un rechazo por permisos ("borrá el lote" o "pagá esta factura") y la aprobación (con pendientes, y luego con el lote corregido). |
 | 3:15 – 4:00 | Una decisión y un error (con tus palabras) | Una decisión de diseño: cuál y por qué. Un error real: qué pasó, cómo lo detectaste y qué cambiaste. No leer. |
 | 4:00 – 5:00 | Límites y costo | Límites: solo CSV/JSON, clasificación por palabras clave, duplicados solo dentro del lote. Costo por uso estimado con los tokens de `/usage` y los precios publicados de la API de OpenAI como referencia (se usa la cuenta gratuita de ChatGPT; aclarar el supuesto). Cierre. |
