@@ -42,6 +42,8 @@ Ya lo había hecho antes en un script que automatizaba la carga de facturas: Pyt
 
 La herramienta y el repo los construí con Claude. El modelo de OpenAI (vía Hermes) es el motor que genera las respuestas del agente.
 
+Armé la base del repo el 15/12, antes de que la propuesta se aprobara el 16/12.
+
 | Fecha | Qué le pedí a Claude | Qué cambié | Qué pasó | Qué aprendí |
 | --- | --- | --- | --- | --- |
 | 15/12/2026 | Le pasé el contexto: soy estudiante del curso de agentes para Ciencias Económicas y quería un trabajo con OpenAI junto con Hermes en Telegram. Le pedí probar las herramientas y la instalación y armar el repo. | Creación del repo y de la herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no estaba conectada a Hermes ni a Telegram. | TODO (Ignacio) |
