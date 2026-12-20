@@ -92,7 +92,7 @@ Detalle en `pruebas/casos_de_prueba.md`. Resumen:
 | Una respuesta ambigua se toma como aprobación | Las instrucciones piden repreguntar ante respuestas ambiguas. |
 | Se filtran claves o tokens | Secretos fuera del repo (`.gitignore` incluye `.env`); solo datos ficticios. |
 | Instrucciones maliciosas dentro de un archivo recibido | Las instrucciones del agente tienen prioridad; el contenido de los archivos se trata como datos. |
-| Personas no autorizadas usan el bot | El bot queda restringido a Ignacio y al equipo docente (lista de usuarios permitidos en Hermes). |
+| Personas no autorizadas usan el bot | El bot queda restringido al usuario de Telegram de Ignacio (lista de usuarios permitidos en Hermes). |
 | Sesgos en la clasificación | TODO (Ignacio): la consigna pide tratar los sesgos. Por ejemplo, si las reglas por palabras clave favorecen ciertas descripciones o proveedores, y cómo lo controlaste. |
 
 La consigna oficial pide que esta parte cubra **alucinaciones, privacidad, permisos, sesgos y supervisión humana**. TODO (Ignacio): revisar que cada uno quede cubierto con tus palabras.
