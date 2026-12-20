@@ -214,8 +214,13 @@ def leer_lote(ruta: Path):
 # Control
 # ---------------------------------------------------------------------------
 
-def controlar(filas, archivo_origen: str, tolerancia: Decimal = CENTAVO):
-    """Aplica todos los controles a cada fila. Devuelve la lista de filas de salida."""
+def controlar(filas, archivo_origen: str, tolerancia: Decimal = CENTAVO,
+              respetar_categoria: bool = False):
+    """Aplica todos los controles a cada fila. Devuelve la lista de filas de salida.
+
+    Con respetar_categoria=True (se usa al aprobar), una categoría de la lista
+    cerrada que ya trae la fila se mantiene: así no se pierde la que asignó la
+    persona a un comprobante que las reglas no reconocían."""
     salida = []
     vistos = {}  # clave de duplicado -> id de la primera aparición
 
@@ -289,6 +294,9 @@ def controlar(filas, archivo_origen: str, tolerancia: Decimal = CENTAVO):
 
         # Categoría
         categoria = clasificar(f["descripcion"], f["razon_social"])
+        asignada = str(fila.get("categoria", "") or "").strip()
+        if respetar_categoria and asignada in CATEGORIAS_VALIDAS:
+            categoria = asignada
         if categoria == "sin_clasificar" and f["descripcion"]:
             motivos.append("categoría no reconocida por las reglas: asignar manualmente")
 
@@ -363,9 +371,13 @@ def escribir_csv(filas, ruta: Path):
             w.writerow({c: r.get(c, "") for c in CAMPOS_SALIDA})
 
 
-def aprobar(borrador: Path, salida_dir: Path) -> Path:
+def aprobar(borrador: Path, salida_dir: Path, tolerancia: Decimal = CENTAVO) -> Path:
     """Copia un borrador a una planilla definitiva. Solo debe ejecutarse después
-    de que la persona aprobó el borrador de forma explícita. No borra el borrador."""
+    de que la persona aprobó el borrador de forma explícita. No borra el borrador.
+
+    Antes de aprobar vuelve a correr todos los controles sobre las filas del
+    borrador: la columna 'estado' sola no alcanza, porque el archivo se puede
+    editar a mano (por la persona o por el agente)."""
     if not borrador.is_file():
         raise FileNotFoundError(f"No existe el borrador: {borrador}")
     if "_borrador" not in borrador.stem:
@@ -377,6 +389,13 @@ def aprobar(borrador: Path, salida_dir: Path) -> Path:
         raise ValueError(
             "El borrador tiene comprobantes 'a revisar' (" + ", ".join(pendientes) +
             "). Hay que corregirlos o que la persona decida qué hacer con ellos antes de aprobar."
+        )
+    recontrol = controlar(filas, borrador.name, tolerancia, respetar_categoria=True)
+    no_pasan = [f"{r['id']}: {r['motivo']}" for r in recontrol if r["estado"] != "OK"]
+    if no_pasan:
+        raise ValueError(
+            "El borrador dice OK pero no pasa el control de nuevo (" + " | ".join(no_pasan) +
+            "). No se aprueba: volvé a correr el control sobre el lote corregido."
         )
     destino = salida_dir / (borrador.stem.replace("_borrador", "_final") + ".csv")
     if destino.exists():
@@ -411,7 +430,7 @@ def main(argv=None) -> int:
 
     try:
         if args.aprobar:
-            destino = aprobar(Path(args.aprobar), salida_dir)
+            destino = aprobar(Path(args.aprobar), salida_dir, Decimal(args.tolerancia))
             print(json.dumps({"planilla_definitiva": str(destino), "estado_planilla": MARCA_FINAL},
                              ensure_ascii=False, indent=2))
             return 0

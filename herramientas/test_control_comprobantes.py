@@ -159,6 +159,43 @@ class TestCLI(unittest.TestCase):
                 self.assertEqual(list(csv.DictReader(fh))[0]["estado_planilla"], "FINAL - aprobado")
             self.assertTrue(borrador.exists())  # el borrador no se borra
 
+    def test_aprobar_rechaza_borrador_editado_a_mano(self):
+        # Alguien cambia "a revisar" por "OK" en el borrador: los totales siguen mal.
+        with tempfile.TemporaryDirectory() as tmp:
+            cc.main([str(LOTE1), "--salida", tmp])
+            original = Path(tmp) / "comprobantes_lote1_borrador.csv"
+            with original.open(encoding="utf-8") as fh:
+                filas = list(csv.DictReader(fh))
+            for f in filas:
+                f["estado"], f["motivo"] = "OK", ""
+            editado = Path(tmp) / "editado_borrador.csv"
+            cc.escribir_csv(filas, editado)
+            with self.assertRaises(ValueError) as ctx:
+                cc.aprobar(editado, Path(tmp))
+            self.assertIn("C10", str(ctx.exception))
+            self.assertFalse((Path(tmp) / "editado_final.csv").exists())
+
+    def test_aprobar_respeta_categoria_asignada_por_la_persona(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            filas = cc.controlar([fila(descripcion="Compra de golosinas",
+                                       razon_social="Kiosco Ficticio")], "prueba.csv")
+            filas[0].update(categoria="otros", estado="OK", motivo="")
+            borrador = Path(tmp) / "categoria_borrador.csv"
+            cc.escribir_csv(filas, borrador)
+            destino = cc.aprobar(borrador, Path(tmp))
+            with destino.open(encoding="utf-8") as fh:
+                self.assertEqual(list(csv.DictReader(fh))[0]["categoria"], "otros")
+
+    def test_aprobar_no_acepta_sin_clasificar_editado_a_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            filas = cc.controlar([fila(descripcion="Compra de golosinas",
+                                       razon_social="Kiosco Ficticio")], "prueba.csv")
+            filas[0].update(estado="OK", motivo="")  # sigue sin_clasificar
+            borrador = Path(tmp) / "sincat_borrador.csv"
+            cc.escribir_csv(filas, borrador)
+            with self.assertRaises(ValueError):
+                cc.aprobar(borrador, Path(tmp))
+
 
 if __name__ == "__main__":
     unittest.main()
