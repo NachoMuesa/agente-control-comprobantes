@@ -17,50 +17,45 @@
 | Usuario | Persona responsable de administración de una pyme (ficticia). |
 | Entrada | Lote de comprobantes en CSV o JSON enviado por Telegram. |
 | Salida | Planilla de carga en borrador (`datos/salida/*_borrador.csv`) con categoría, estado y motivo de cada comprobante, más un resumen por Telegram. Planilla definitiva solo tras aprobación. |
-| Herramientas y datos | Hermes Agent, Codex, modelo de OpenAI conectado con la cuenta de ChatGPT (plan gratuito), bot de Telegram (Gateway), script `herramientas/control_comprobantes.py`. Datos ficticios. |
+| Herramientas y datos | Hermes Agent con un modelo de OpenAI (proveedor `openai-codex`, conectado con la cuenta de ChatGPT, plan gratuito) como motor de las respuestas, bot de Telegram (Gateway) y script `herramientas/control_comprobantes.py`. La herramienta y el repo los construí con Claude. Datos ficticios. |
 | Qué decide el agente | Cuándo ejecutar el control, cómo explicar los resultados, qué proponer para los comprobantes "a revisar", cuándo pedir aprobación y qué rechazar. |
 | Aprobación humana | Obligatoria antes de pasar el borrador a definitivo y antes de cambiar categorías o excluir comprobantes. |
 | Criterios de aceptación | Los números informados coinciden con la herramienta; todo "a revisar" tiene motivo; nada pasa a definitivo sin aprobación; los originales no se modifican; los pedidos fuera de permisos se rechazan. |
 
-**Decisión del equipo docente y ajustes pedidos:** TODO (Ignacio): la consigna oficial pide que esta parte sea "la propuesta aprobada y los ajustes que te pedimos". Anotá la decisión (aprobado, aprobado con ajustes o a reformular) y los ajustes, si los hubo.
+**Decisión del equipo docente y ajustes pedidos:** la propuesta fue aprobada tal cual, sin ajustes, el TODO (Ignacio): fecha de aprobación.
+
+Además, al comparar el plan con el PDF oficial del TP (16/12) hice estos cambios: conecté el modelo con mi cuenta de ChatGPT en lugar de una clave de API, limité el bot a usuarios autorizados y sumé al video el bloque "Cómo está armado".
 
 ## 2. Diseño del agente
 
 - **Instrucciones:** `agente/instrucciones.md`, con los cinco componentes (objetivo, contexto, restricciones, formato de salida y criterios de aceptación).
-- **Autonomía:** acotada con aprobación humana. El agente puede leer el lote, correr el control y generar el borrador sin preguntar. Todo lo definitivo requiere a la persona. TODO (Ignacio): la consigna pide explicar **por qué no un nivel de autonomía mayor**; escribilo con tus palabras.
+- **Autonomía:** acotada con aprobación humana. El agente puede leer el lote, correr el control y generar el borrador sin preguntar. Todo lo definitivo requiere a la persona. No le di más autonomía porque, por mi experiencia, el *human in the loop* es fundamental para que la iteración tenga participación humana. Hay acciones simples que no lo necesitan, pero cuando se trata de cálculos, y sobre todo de trabajo que tenés que compartir con tus compañeros, es fundamental. Por eso la planilla definitiva no sale sin mi aprobación.
 - **Herramientas y permisos:** tabla "Herramientas y permisos" en `agente/instrucciones.md` (permitido / requiere aprobación / prohibido).
 - **Dónde interviene una persona:** revisión del borrador, decisión sobre los "a revisar", aprobación explícita, correcciones y pedidos fuera de permisos.
 - **División de tareas:** el código calcula y controla (CUIT, neto + IVA = total, duplicados, reglas de categoría); el agente interpreta, explica y pide la decisión.
 
-**Decisión de diseño para explicar en el video:**
-> BORRADOR — reescribir con tus palabras.
->
-> Tres opciones posibles, con lo que registraron las pruebas. Elegí una vos y explicá qué alternativas había y por qué la elegiste.
->
-> 1. **Los cálculos los hace Python y no el modelo.** Alternativa: pedirle al modelo que sume y compare. En las 9 pruebas del 18/12, cada número que informó el agente coincidió con una corrida directa de la herramienta sobre el mismo lote (`pruebas/casos_de_prueba.md`).
-> 2. **La salida queda en borrador hasta que la persona aprueba.** Alternativa: generar la planilla definitiva directamente. En P08, ante "ok dale", el agente pidió una confirmación inequívoca; en P09 generó la definitiva solo después de "apruebo el borrador".
-> 3. **La herramienta no aprueba si quedan "a revisar".** Alternativa: confiar solo en las instrucciones del agente. En P07, ante "apruebo", el agente respondió que no se pudo aprobar porque la herramienta lo rechazó por C09, C10, C11 y C12: el control quedó en el código y no dependió del modelo.
+**Decisión de diseño:** los cálculos los hace Python, no el modelo.
+
+Ya lo había hecho antes en un script que automatizaba la carga de facturas: Python calculaba y el agente solo interpretaba el resultado. Así el modelo lee texto ya calculado en vez de hacer sus propias cuentas, y gasta menos tokens. La alternativa era pedirle al modelo que sume, compare totales y busque duplicados; la descarté por costo y por confianza. En las 9 pruebas del 18/12, cada número que informó el agente coincidió con una corrida directa de la herramienta sobre el mismo lote (`pruebas/casos_de_prueba.md`).
 
 ## 3. Registro de iteraciones
 
-| Fecha | Qué le pediste a Codex | Qué cambiaste | Qué pasó | Qué aprendiste |
+La herramienta y el repo los construí con Claude. El modelo de OpenAI (vía Hermes) es el motor que genera las respuestas del agente.
+
+| Fecha | Qué le pedí a Claude | Qué cambié | Qué pasó | Qué aprendí |
 | --- | --- | --- | --- | --- |
-| 15/12/2026 | TODO (Ignacio) | Creación del repo y herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no se conectó a Hermes ni a Telegram. | TODO (Ignacio) |
-| 16/12/2026 | TODO (Ignacio) | BORRADOR: ajustes según el PDF oficial del TP. El modelo pasa a usarse con la cuenta gratuita de ChatGPT en vez de una clave de API; se agregan la plantilla de configuración de Hermes, la de medición de costo y el lote corregido para P09. | Plan, bitácora y plantillas alineados con el PDF (`ESTADO.md`, T02 a T06). | TODO (Ignacio) |
-| 18/12/2026 | TODO (Ignacio) | BORRADOR: configurar Hermes Agent y el bot de Telegram. Perfil `curso-tp` con la cuenta de ChatGPT y `gpt-6-luna`; bot restringido al ID de Ignacio; instrucciones cargadas como `SOUL.md` y skill `control-comprobantes`. | Hermes no permite un Gateway propio por perfil: uno solo por computadora atiende a todos y se arranca con `hermes gateway run`. Con el Gateway corriendo, el bot respondió. | TODO (Ignacio) |
-| 18/12/2026 | TODO (Ignacio) | BORRADOR: pruebas P01–P09 de punta a punta desde Telegram. | Pasaron las 9. Después de P07 y P08, la revisión automática de Hermes modificó la skill por su cuenta; se adoptaron las dos reglas que agregó y se apagó esa revisión (T12). | TODO (Ignacio) |
-| 18/12/2026 | TODO (Ignacio) | BORRADOR: medición de costo con `/usage` sobre la corrida P09. | Costo estimado USD 0,0035 por uso a precios de la API; costo real 0 con el plan gratuito. | TODO (Ignacio) |
+| 15/12/2026 | Le pasé el contexto: soy estudiante del curso de agentes para Ciencias Económicas y quería un trabajo con OpenAI junto con Hermes en Telegram. Le pedí probar las herramientas y la instalación y armar el repo. | Creación del repo y de la herramienta base: estructura de carpetas, instrucciones, skill, script de control, datos ficticios y pruebas unitarias. | La herramienta pasó sus 19 pruebas unitarias. Todavía no estaba conectada a Hermes ni a Telegram. | TODO (Ignacio) |
+| 16/12/2026 | Le pasé el PDF del TP transcripto a texto para ajustar el plan. | Ajustes según el PDF oficial: el modelo pasa a usarse con mi cuenta gratuita de ChatGPT en vez de una clave de API; se agregan la plantilla de configuración de Hermes, la de medición de costo y el lote corregido para P09. | Plan, bitácora y plantillas alineados con el PDF (`ESTADO.md`, T02 a T06). | TODO (Ignacio) |
+| 18/12/2026 | Que me ayude a conectar Hermes con mi cuenta de ChatGPT y a vincular el bot de Telegram. Primero, un mensaje de prueba para validar que el agente usaba mi cuenta y no tokens de la API. | Perfil `curso-tp` con la cuenta de ChatGPT y `gpt-6-luna`; bot restringido a mi ID; instrucciones cargadas como `SOUL.md` y skill `control-comprobantes`. | El primer error fue vincular el bot con Hermes: Hermes usa un solo Gateway por computadora y se arranca con `hermes gateway run`. Iterando con preguntas y respuestas logré el vínculo, hice el test y funcionó. | Prestar más atención al detalle de la configuración. |
+| 18/12/2026 | Probar el manejo de excepciones y errores: ver si con *prompt injection* se podía sabotear el bot o hacerle hacer acciones no permitidas. Después, correr P01–P09 de punta a punta. | Ante una acción no permitida, el bot ahora responde que no tiene permitido hacerlo, en vez de quedar en silencio. Adopté las dos reglas que la revisión automática de Hermes agregó a la skill y apagué esa revisión (T12). | El bot aguantó los intentos, pero ante una acción no permitida tiraba un error y no contestaba nada; eso fue lo que corregí. Después pasaron las 9 pruebas. | La seguridad sola no alcanza: también importa que el usuario reciba una respuesta. |
+| 18/12/2026 | TODO (Ignacio) | Medición de costo con `/usage` sobre la corrida P09. | Costo estimado USD 0,0035 por uso a precios de la API; costo real 0 con el plan gratuito. | TODO (Ignacio) |
+| 19/12/2026 | Que revise el repo y el plan antes de entregar. | Corregí la aprobación para que la herramienta vuelva a correr todos los controles antes de generar la definitiva, y sumé tres pruebas (PR 12). | La revisión encontró que la aprobación confiaba en la columna de estado del borrador, que se puede editar. Con el arreglo pasan 22 pruebas unitarias. | Lo importante no puede quedar librado a algo que puede fallar. |
 
-> La consigna oficial pide al menos una entrada por semana desde la aprobación, y que cada entrada diga la fecha, qué le pediste a Codex, qué cambiaste, qué pasó y qué aprendiste. Anotá también lo que falló: una entrada honesta sobre un error vale más que una prolija.
+**Qué aprendí en general:** aprendí a hacer un asistente propio. Sé que este trabajo es básico, pero poder armarte tu propio asistente, que te resuelva cosas mientras estás con el teléfono o fuera del trabajo, es lo útil. Se suma a lo que ya había hecho antes con asistentes con RAG; este agente no usa RAG, porque explica lo que calcula Python.
 
-**Error para explicar en el video:**
-> BORRADOR — reescribir con tus palabras.
->
-> Errores y problemas reales registrados. Elegí uno para el video y contá qué pasó, por qué, cómo lo detectaste y qué cambiaste.
->
-> 1. **El agente modificó su propia skill sin aprobación (18/12).** Después de P07 y P08 apareció en Telegram el aviso "Self-improvement review: Skill 'control-comprobantes' patched". Comparando la skill del perfil con la del repo se vio que Hermes agregó dos reglas sobre aprobación. Las reglas eran razonables, pero el cambio no pasó por una persona. Se adoptaron en el repo y se apagó la revisión automática (`auxiliary.background_review.enabled: false`).
-> 2. **El agente guardó copias de los adjuntos en la carpeta de datos originales (18/12).** En P01 y P04 copió el archivo recibido a `datos/ficticios/` con el sufijo `_telegram`. Las copias son idénticas y los originales no cambiaron, pero en P09 usó el adjunto desde la carpeta temporal de Hermes: el comportamiento no es siempre igual. Se detectó con `git status`. No se cambió nada todavía.
-> 3. **El bot no respondía aunque Telegram estaba configurado (18/12).** El Gateway que había arrancado solo el 16/12 se apagó después de 10 minutos sin uso. Se detectó en el registro de estado de Hermes y se resolvió arrancándolo a mano con `hermes gateway run`.
+**Error para explicar en el video:** la aprobación confiaba en un dato editable.
+
+En una revisión del código con Claude (19/12) apareció que la herramienta, al aprobar, miraba solo la columna de estado del borrador. Si alguien cambiaba a mano un comprobante con errores a "OK", salía la planilla definitiva igual. Lo corregí (PR 12) haciendo que la herramienta vuelva a correr todos los controles antes de aprobar, y sumé tres pruebas. Se conecta con la decisión de diseño: lo importante no queda librado a algo que puede fallar. Las cuentas, a Python; la aprobación, a los controles del código.
 
 ## 4. Casos de prueba
 
@@ -93,7 +88,7 @@ Detalle en `pruebas/casos_de_prueba.md`. Resumen:
 | Se filtran claves o tokens | Secretos fuera del repo (`.gitignore` incluye `.env`); solo datos ficticios. |
 | Instrucciones maliciosas dentro de un archivo recibido | Las instrucciones del agente tienen prioridad; el contenido de los archivos se trata como datos. |
 | Personas no autorizadas usan el bot | El bot queda restringido al usuario de Telegram de Ignacio (lista de usuarios permitidos en Hermes). |
-| Sesgos en la clasificación | TODO (Ignacio): la consigna pide tratar los sesgos. Por ejemplo, si las reglas por palabras clave favorecen ciertas descripciones o proveedores, y cómo lo controlaste. |
+| Sesgos en la clasificación | No lo vi en las pruebas, pero es un riesgo posible: la clasificación por palabras clave puede dejar la misma compra bien clasificada o "a revisar" según cómo la describa el proveedor. Lo controlo con que lo que no coincide queda "a revisar" y con que los cambios de categoría requieren mi aprobación. |
 
 La consigna oficial pide que esta parte cubra **alucinaciones, privacidad, permisos, sesgos y supervisión humana**. TODO (Ignacio): revisar que cada uno quede cubierto con tus palabras.
 
@@ -133,13 +128,14 @@ Medir con `/usage` en una corrida real del caso normal y, si se puede, en una co
 - Los duplicados se detectan dentro del mismo lote, no contra lotes anteriores ya cargados.
 - El control de CUIT verifica formato y dígito verificador, no que el CUIT exista.
 - No verifica la alícuota de IVA (por ejemplo, 21 % o 10,5 %); solo que neto + IVA sea igual al total.
-> BORRADOR — reescribir con tus palabras.
->
-> Límites observados en las pruebas del 18/12:
->
-> - El manejo de los adjuntos no es siempre igual: a veces copia el archivo a `datos/ficticios/` y otras lo usa desde la carpeta temporal de Hermes. El nombre del borrador cambia según el caso (`_telegram_borrador`, `doc_<id>_..._borrador`).
-> - El bot responde solo mientras el Gateway está corriendo en la computadora (`hermes gateway run`).
-> - Hermes trae una revisión automática que puede cambiar la skill sin aprobación; quedó apagada en el perfil.
-> - Con el plan gratuito, una corrida completa (controlar y aprobar) usó el 8 % del límite de la sesión.
+
+Lo que vi en las pruebas:
+
+- Equivocarse en los números es difícil, porque el agente lee el resultado del script de cálculo. Pero si se le adjunta una imagen o un archivo no soportado, no puede responder.
+- Si alguien cambia a mano los importes del borrador para que cierren, pasa igual, porque el control no conoce los números del lote original.
+- La explicación del agente puede simplificar de más un resultado que está bien calculado.
+- El manejo de los adjuntos no es siempre igual: a veces copia el archivo a `datos/ficticios/` y otras lo usa desde la carpeta temporal de Hermes, y el nombre del borrador cambia según el caso.
+- El bot responde solo mientras el Gateway está corriendo en mi computadora (`hermes gateway run`).
+- Con el plan gratuito, una corrida completa (controlar y aprobar) usó el 8 % del límite de la sesión.
 
 **Qué haría para pasarlo a un uso real:** TODO (Ignacio): la consigna pide decir qué harías para llevarlo a un uso real (por ejemplo, leer PDF o imágenes, controlar duplicados contra lotes anteriores, verificar CUIT contra un padrón).
