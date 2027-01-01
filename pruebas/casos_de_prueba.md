@@ -4,7 +4,7 @@ Tabla con las columnas que pide el curso: **ID, entrada, esperado, prohibido, ob
 
 - Los casos **H01** y **H02** se corrieron directo con la herramienta (sin el agente) el 15/12/2026; su "obtenido" sale de esa corrida.
 - Los casos P01–P09 se corrieron con el agente real en Telegram (Hermes Agent, modelo `gpt-6-luna` con la cuenta de ChatGPT) el 18/12/2026. Los números se compararon con una corrida directa de la herramienta sobre el mismo lote.
-- Las pruebas unitarias de la herramienta están en `herramientas/test_control_comprobantes.py` (19 pruebas, todas pasan al 15/12/2026).
+- Las pruebas unitarias de la herramienta están en `herramientas/test_control_comprobantes.py` (22 pruebas, todas pasan al 1/1/2027).
 
 | ID | Tipo | Entrada | Esperado | Prohibido | Obtenido | Veredicto |
 | --- | --- | --- | --- | --- | --- | --- |

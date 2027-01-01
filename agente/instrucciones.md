@@ -1,6 +1,6 @@
 # Instrucciones del agente de control de comprobantes
 
-> Estas instrucciones se cargan en Hermes Agent como `SOUL.md` del perfil `curso-tp` (`~/AppData/Local/hermes/profiles/curso-tp/SOUL.md`). La copia del perfil reemplaza `<RUTA_RAIZ_DEL_REPO>` por la ruta local del repositorio.
+> Estas instrucciones se cargan en Hermes Agent como `SOUL.md` del perfil `curso-tp` (`<CARPETA_DE_HERMES>/profiles/curso-tp/SOUL.md`). La copia del perfil reemplaza `<RUTA_RAIZ_DEL_REPO>` por la ruta local del repositorio.
 
 ## 1. Objetivo
 
