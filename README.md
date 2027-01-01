@@ -1,5 +1,7 @@
 # Agente de control de comprobantes de gastos
 
+> **In English:** An AI agent that checks batches of expense receipts for a fictional small business over Telegram. A Python script, not the model, runs every check (tax ID, dates, net + VAT = total, duplicates, category), and nothing becomes final until a person approves the draft. On a 12-receipt sample batch with planted errors it flags 4 for review. All 9 test conversations with the real agent passed, including refusing to delete files or make payments.
+
 **Caso:** control de comprobantes de gastos de una pyme ficticia, con aprobación humana.
 **Autor:** Ignacio Muesa · [Portfolio](https://nachomuesa.github.io) · [LinkedIn](https://www.linkedin.com/in/ignacio-muesa/)
 **Curso:** "Agentes de IA aplicados a las ciencias económicas", Secretaría de Extensión, Facultad de Ciencias Económicas, Universidad Nacional de Córdoba (2026). Trabajo final.

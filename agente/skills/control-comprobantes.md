@@ -10,7 +10,7 @@ metadata:
 
 # Skill: control-comprobantes
 
-> Se carga en Hermes Agent como `~/AppData/Local/hermes/profiles/curso-tp/skills/control-comprobantes/SKILL.md`. La copia del perfil reemplaza `<RUTA_RAIZ_DEL_REPO>` por la ruta local del repositorio.
+> Se carga en Hermes Agent como `<CARPETA_DE_HERMES>/profiles/curso-tp/skills/control-comprobantes/SKILL.md`. La copia del perfil reemplaza `<RUTA_RAIZ_DEL_REPO>` por la ruta local del repositorio.
 
 ## Cuándo usarla
 
